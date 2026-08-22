@@ -2,15 +2,19 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>GlobeTrotter - Dashboard</title>
 
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
+
 
     <!-- Navigation -->
 
@@ -21,19 +25,37 @@
         </div>
 
         <nav>
-            <a href="dashboard.html">Home</a>
-            <a href="#">My Trips</a>
-            <a href="#">Explore</a>
-            <a href="#">Profile</a>
-            <a href="index.html" onclick="logout()">Logout</a>
+
+            <a href="dashboard.html">
+                Home
+            </a>
+
+            <a href="#">
+                My Trips
+            </a>
+
+            <a href="#">
+                Explore
+            </a>
+
+            <a href="#">
+                Profile
+            </a>
+
+            <a href="index.html">
+                Logout
+            </a>
+
         </nav>
 
     </header>
 
 
-    <!-- Main Dashboard -->
+
+    <!-- Dashboard -->
 
     <main class="dashboard">
+
 
         <!-- Welcome -->
 
@@ -41,7 +63,9 @@
 
             <div>
 
-                <p class="small-text">WELCOME BACK 👋</p>
+                <p class="small-text">
+                    WELCOME BACK 👋
+                </p>
 
                 <h1 id="welcomeUser">
                     Plan your next adventure.
@@ -54,20 +78,30 @@
 
             </div>
 
-            <button onclick="planNewTrip()">
+
+            <button
+                onclick="window.location.href='create-trip.html'"
+            >
                 + Plan New Trip
             </button>
 
         </section>
 
 
+
         <!-- Quick Actions -->
 
         <section>
 
-            <h2>Quick Actions</h2>
+            <h2>
+                Quick Actions
+            </h2>
+
 
             <div class="card-container">
+
+
+                <!-- Plan Trip -->
 
                 <div class="dashboard-card">
 
@@ -75,19 +109,26 @@
                         ✈️
                     </div>
 
-                    <h3>Plan a Trip</h3>
+                    <h3>
+                        Plan a Trip
+                    </h3>
 
                     <p>
                         Create a personalized multi-city
                         travel plan.
                     </p>
 
-                    <button onclick="planNewTrip()">
+                    <button
+                        onclick="window.location.href='create-trip.html'"
+                    >
                         Plan Trip
                     </button>
 
                 </div>
 
+
+
+                <!-- Explore -->
 
                 <div class="dashboard-card">
 
@@ -95,19 +136,26 @@
                         🌎
                     </div>
 
-                    <h3>Explore Cities</h3>
+                    <h3>
+                        Explore Cities
+                    </h3>
 
                     <p>
                         Discover cities and destinations
                         around the world.
                     </p>
 
-                    <button onclick="exploreCities()">
+                    <button
+                        onclick="alert('City exploration will be available soon.')"
+                    >
                         Explore
                     </button>
 
                 </div>
 
+
+
+                <!-- My Trips -->
 
                 <div class="dashboard-card">
 
@@ -115,14 +163,18 @@
                         📅
                     </div>
 
-                    <h3>My Trips</h3>
+                    <h3>
+                        My Trips
+                    </h3>
 
                     <p>
                         View and manage your existing
                         travel plans.
                     </p>
 
-                    <button onclick="viewTrips()">
+                    <button
+                        onclick="alert('My Trips will be available soon.')"
+                    >
                         View Trips
                     </button>
 
@@ -133,15 +185,20 @@
         </section>
 
 
+
         <!-- Recent Trips -->
 
         <section>
 
             <div class="section-heading">
 
-                <h2>Recent Trips</h2>
+                <h2>
+                    Recent Trips
+                </h2>
 
-                <a href="#">View All</a>
+                <a href="#">
+                    View All
+                </a>
 
             </div>
 
@@ -150,7 +207,9 @@
 
                 <div>
 
-                    <h3>No trips yet</h3>
+                    <h3>
+                        No trips yet
+                    </h3>
 
                     <p>
                         You haven't created any trips.
@@ -159,7 +218,10 @@
 
                 </div>
 
-                <button onclick="planNewTrip()">
+
+                <button
+                    onclick="window.location.href='create-trip.html'"
+                >
                     Create Trip
                 </button>
 
@@ -168,21 +230,28 @@
         </section>
 
 
+
         <!-- Recommended Destinations -->
 
         <section>
 
             <div class="section-heading">
 
-                <h2>Recommended Destinations</h2>
+                <h2>
+                    Recommended Destinations
+                </h2>
 
-                <a href="#">Explore All</a>
+                <a href="#">
+                    Explore All
+                </a>
 
             </div>
 
 
             <div class="destination-container">
 
+
+                <!-- Paris -->
 
                 <div class="destination-card">
 
@@ -192,14 +261,23 @@
 
                     <div class="destination-content">
 
-                        <h3>Paris</h3>
+                        <h3>
+                            Paris
+                        </h3>
 
-                        <p>France</p>
+                        <p>
+                            France
+                        </p>
 
                         <div class="destination-info">
 
-                            <span>⭐ 4.9</span>
-                            <span>💰 $$$</span>
+                            <span>
+                                ⭐ 4.9
+                            </span>
+
+                            <span>
+                                💰 $$$
+                            </span>
 
                         </div>
 
@@ -207,6 +285,9 @@
 
                 </div>
 
+
+
+                <!-- Tokyo -->
 
                 <div class="destination-card">
 
@@ -216,14 +297,23 @@
 
                     <div class="destination-content">
 
-                        <h3>Tokyo</h3>
+                        <h3>
+                            Tokyo
+                        </h3>
 
-                        <p>Japan</p>
+                        <p>
+                            Japan
+                        </p>
 
                         <div class="destination-info">
 
-                            <span>⭐ 4.8</span>
-                            <span>💰 $$$</span>
+                            <span>
+                                ⭐ 4.8
+                            </span>
+
+                            <span>
+                                💰 $$$
+                            </span>
 
                         </div>
 
@@ -231,6 +321,9 @@
 
                 </div>
 
+
+
+                <!-- Dubai -->
 
                 <div class="destination-card">
 
@@ -240,14 +333,23 @@
 
                     <div class="destination-content">
 
-                        <h3>Dubai</h3>
+                        <h3>
+                            Dubai
+                        </h3>
 
-                        <p>United Arab Emirates</p>
+                        <p>
+                            United Arab Emirates
+                        </p>
 
                         <div class="destination-info">
 
-                            <span>⭐ 4.7</span>
-                            <span>💰 $$$</span>
+                            <span>
+                                ⭐ 4.7
+                            </span>
+
+                            <span>
+                                💰 $$$
+                            </span>
 
                         </div>
 
@@ -255,6 +357,9 @@
 
                 </div>
 
+
+
+                <!-- London -->
 
                 <div class="destination-card">
 
@@ -264,14 +369,23 @@
 
                     <div class="destination-content">
 
-                        <h3>London</h3>
+                        <h3>
+                            London
+                        </h3>
 
-                        <p>United Kingdom</p>
+                        <p>
+                            United Kingdom
+                        </p>
 
                         <div class="destination-info">
 
-                            <span>⭐ 4.8</span>
-                            <span>💰 $$$</span>
+                            <span>
+                                ⭐ 4.8
+                            </span>
+
+                            <span>
+                                💰 $$$
+                            </span>
 
                         </div>
 
@@ -284,11 +398,15 @@
         </section>
 
 
-        <!-- Budget Highlight -->
+
+        <!-- Budget -->
 
         <section>
 
-            <h2>Budget Highlights</h2>
+            <h2>
+                Budget Highlights
+            </h2>
+
 
             <div class="budget-card">
 
@@ -298,7 +416,9 @@
                         💰
                     </div>
 
-                    <h3>Stay within your travel budget</h3>
+                    <h3>
+                        Stay within your travel budget
+                    </h3>
 
                     <p>
                         Track transportation, accommodation,
@@ -307,7 +427,10 @@
 
                 </div>
 
-                <button onclick="viewBudget()">
+
+                <button
+                    onclick="alert('Budget section will be available soon.')"
+                >
                     View Budget
                 </button>
 
@@ -318,7 +441,23 @@
     </main>
 
 
-    <script src="script.js"></script>
+
+    <!-- Show logged-in user's name -->
+
+    <script>
+
+        let loggedInUser =
+            JSON.parse(localStorage.getItem("loggedInUser"));
+
+        if (loggedInUser) {
+
+            document.getElementById("welcomeUser").innerText =
+                "Welcome back, " + loggedInUser.name + "!";
+
+        }
+
+    </script>
+
 
 </body>
 

@@ -89,6 +89,7 @@ function signup(event) {
 
 
 
+
 // ================= LOGIN =================
 
 function login(event) {
@@ -295,5 +296,240 @@ function forgotPassword(event) {
 function logout() {
 
     localStorage.removeItem("loggedInUser");
+
+}
+// ================= SAVE TRIP =================
+
+function saveTrip(event) {
+
+    event.preventDefault();
+
+    let tripName = document.getElementById("tripName").value.trim();
+    let startDate = document.getElementById("startDate").value;
+    let endDate = document.getElementById("endDate").value;
+    let description = document.getElementById("tripDescription").value.trim();
+
+
+    // Basic validation
+
+    if (tripName === "") {
+
+        alert("Please enter a trip name.");
+        return;
+
+    }
+
+
+    if (startDate === "") {
+
+        alert("Please select a start date.");
+        return;
+
+    }
+
+
+    if (endDate === "") {
+
+        alert("Please select an end date.");
+        return;
+
+    }
+
+
+    // Check dates
+
+    if (endDate < startDate) {
+
+        alert("End date cannot be before start date.");
+        return;
+
+    }
+
+
+    // Create trip object
+
+    let trip = {
+
+        id: Date.now(),
+
+        name: tripName,
+
+        startDate: startDate,
+
+        endDate: endDate,
+
+        description: description
+
+    };
+
+
+    // Get existing trips
+
+    let trips =
+        JSON.parse(localStorage.getItem("trips")) || [];
+
+
+    // Add new trip
+
+    trips.push(trip);
+
+
+    // Save trips
+
+    localStorage.setItem(
+        "trips",
+        JSON.stringify(trips)
+    );
+
+
+    alert("Trip saved successfully!");
+
+
+    // Go to My Trips
+    window.location.href = "my-trips.html";
+
+}
+
+
+// ================= GO BACK =================
+
+function goBack() {
+
+    window.location.href = "dashboard.html";
+
+}
+
+// ================= LOAD MY TRIPS =================
+
+function loadTrips() {
+
+    let trips =
+        JSON.parse(localStorage.getItem("trips")) || [];
+
+    let container =
+        document.getElementById("tripsContainer");
+
+    let noTrips =
+        document.getElementById("noTrips");
+
+
+    if (trips.length === 0) {
+
+        noTrips.style.display = "block";
+
+        return;
+
+    }
+
+
+    noTrips.style.display = "none";
+
+
+    container.innerHTML = "";
+
+
+    trips.forEach(function(trip) {
+
+        let card = document.createElement("div");
+
+        card.className = "trip-list-card";
+
+
+        card.innerHTML = `
+
+            <div>
+
+                <h2>
+                    ${trip.name}
+                </h2>
+
+                <p>
+                    📅 ${trip.startDate}
+                    → ${trip.endDate}
+                </p>
+
+                <p>
+                    🌍 Destinations: 0
+                </p>
+
+                <p>
+                    ${trip.description || "No description added."}
+                </p>
+
+            </div>
+
+
+            <div class="trip-actions">
+
+                <button
+                    onclick="viewTrip(${trip.id})"
+                >
+                    View
+                </button>
+
+                <button
+                    onclick="deleteTrip(${trip.id})"
+                    class="delete-button"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        `;
+
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+// ================= DELETE TRIP =================
+
+function deleteTrip(id) {
+
+    let trips =
+        JSON.parse(localStorage.getItem("trips")) || [];
+
+
+    trips = trips.filter(function(trip) {
+
+        return trip.id !== id;
+
+    });
+
+
+    localStorage.setItem(
+        "trips",
+        JSON.stringify(trips)
+    );
+
+
+    loadTrips();
+
+}
+
+
+// ================= VIEW TRIP =================
+
+function viewTrip(id) {
+
+    localStorage.setItem(
+        "selectedTrip",
+        id
+    );
+
+    alert("Trip selected. Itinerary Builder will be connected next.");
+
+}
+
+
+// ================= RUN ON MY TRIPS PAGE =================
+
+if (document.getElementById("tripsContainer")) {
+
+    loadTrips();
 
 }

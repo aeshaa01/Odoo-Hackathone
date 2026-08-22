@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GlobeTrotter - My Trips</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            GlobeTrotter
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                Home
+            </a>
+
+            <a href="my-trips.html">
+                My Trips
+            </a>
+
+            <a href="#">
+                Explore
+            </a>
+
+            <a href="#">
+                Profile
+            </a>
+
+            <a href="index.html">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- My Trips -->
+
+    <main class="my-trips">
+
+        <div class="trips-header">
+
+            <div>
+
+                <p class="small-text">
+                    YOUR JOURNEYS
+                </p>
+
+                <h1>
+                    My Trips
+                </h1>
+
+                <p>
+                    View and manage all your travel plans.
+                </p>
+
+            </div>
+
+            <button
+                onclick="window.location.href='create-trip.html'"
+            >
+                + Plan New Trip
+            </button>
+
+        </div>
+
+
+        <!-- Trips will appear here -->
+
+        <div id="tripsContainer">
+
+        </div>
+
+
+        <!-- No Trips -->
+
+        <div id="noTrips" class="no-trips">
+
+            <div class="big-icon">
+                ✈️
+            </div>
+
+            <h2>
+                No trips yet
+            </h2>
+
+            <p>
+                Start planning your first adventure!
+            </p>
+
+            <button
+                onclick="window.location.href='create-trip.html'"
+            >
+                Create Your First Trip
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
