@@ -1,19 +1,28 @@
-// Get users saved in browser
-let users = JSON.parse(localStorage.getItem("users")) || [];
+// ================= SUPABASE AUTH =================
 
 
 // ================= SIGNUP =================
 
-function signup(event) {
+async function signup(event) {
 
     event.preventDefault();
 
-    let name = document.getElementById("signupName").value.trim();
-    let email = document.getElementById("signupEmail").value.trim().toLowerCase();
-    let password = document.getElementById("signupPassword").value;
+
+    let name =
+        document.getElementById("signupName").value.trim();
+
+    let email =
+        document.getElementById("signupEmail")
+        .value
+        .trim()
+        .toLowerCase();
+
+    let password =
+        document.getElementById("signupPassword").value;
 
 
     // Check empty fields
+
     if (name === "" || email === "" || password === "") {
 
         alert("Please fill all fields.");
@@ -23,6 +32,7 @@ function signup(event) {
 
 
     // Password validation
+
     if (password.length < 6) {
 
         alert("Password must be at least 6 characters.");
@@ -32,7 +42,10 @@ function signup(event) {
 
 
     // Email validation
-    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    let emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 
     if (!emailPattern.test(email)) {
 
@@ -42,73 +55,101 @@ function signup(event) {
     }
 
 
-    // Check existing email
-    let existingUser = users.find(function(user) {
+    try {
 
-        return user.email === email;
+        // Create account in Supabase
 
-    });
+        const { data, error } =
+            await supabase.auth.signUp({
+
+                email: email,
+
+                password: password
+
+            });
 
 
-    if (existingUser) {
+        if (error) {
 
-        alert("Account already exists.");
-        return;
+            alert(error.message);
+            return;
+
+        }
+
+
+        // Save profile information
+
+        if (data.user) {
+
+            const { error: profileError } =
+                await supabase
+                .from("profiles")
+                .insert({
+
+                    id: data.user.id,
+
+                    name: name,
+
+                    email: email
+
+                });
+
+
+            if (profileError) {
+
+                console.log(
+                    "Profile error:",
+                    profileError
+                );
+
+            }
+
+        }
+
+
+        alert(
+            "Account created successfully!"
+        );
+
+
+        showLogin();
+
 
     }
+    catch (error) {
 
+        console.error(error);
 
-    // Create user
-    let user = {
+        alert(
+            "Something went wrong while creating the account."
+        );
 
-        name: name,
-        email: email,
-        password: password
-
-    };
-
-
-    // Add user
-    users.push(user);
-
-
-    // Save user
-    localStorage.setItem(
-        "users",
-        JSON.stringify(users)
-    );
-
-
-    alert("Account created successfully!");
-
-
-    // Go to login
-    showLogin();
+    }
 
 }
 
 
 
-
 // ================= LOGIN =================
 
-function login(event) {
+async function login(event) {
 
     event.preventDefault();
 
 
-    let email = document
-        .getElementById("loginEmail")
+    let email =
+        document.getElementById("loginEmail")
         .value
         .trim()
         .toLowerCase();
 
-    let password = document
-        .getElementById("loginPassword")
+    let password =
+        document.getElementById("loginPassword")
         .value;
 
 
     // Empty email
+
     if (email === "") {
 
         alert("Please enter your email.");
@@ -118,7 +159,10 @@ function login(event) {
 
 
     // Email validation
-    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    let emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 
     if (!emailPattern.test(email)) {
 
@@ -129,6 +173,7 @@ function login(event) {
 
 
     // Empty password
+
     if (password === "") {
 
         alert("Please enter your password.");
@@ -138,6 +183,7 @@ function login(event) {
 
 
     // Password validation
+
     if (password.length < 6) {
 
         alert("Password must be at least 6 characters.");
@@ -146,21 +192,59 @@ function login(event) {
     }
 
 
-    // Find user
-    let user = users.find(function(user) {
+    try {
 
-        return user.email === email &&
-               user.password === password;
+        // Login through Supabase
 
-    });
+        const { data, error } =
+            await supabase.auth.signInWithPassword({
+
+                email: email,
+
+                password: password
+
+            });
 
 
-    // Login successful
-    if (user) {
+        if (error) {
+
+            alert(
+                "Invalid email or password."
+            );
+
+            return;
+
+        }
+
+
+        // Get profile
+
+        const { data: profile } =
+            await supabase
+            .from("profiles")
+            .select("*")
+            .eq("id", data.user.id)
+            .single();
+
+
+        // Keep localStorage for dashboard compatibility
+
+        let loggedInUser = {
+
+            id: data.user.id,
+
+            name:
+                profile?.name ||
+                email.split("@")[0],
+
+            email: email
+
+        };
+
 
         localStorage.setItem(
             "loggedInUser",
-            JSON.stringify(user)
+            JSON.stringify(loggedInUser)
         );
 
 
@@ -168,15 +252,19 @@ function login(event) {
 
 
         // Go to Dashboard
-        window.location.href = "dashboard.html";
+
+        window.location.href =
+            "dashboard.html";
+
 
     }
+    catch (error) {
 
+        console.error(error);
 
-    // Login failed
-    else {
-
-        alert("Invalid email or password.");
+        alert(
+            "Something went wrong while logging in."
+        );
 
     }
 
@@ -192,9 +280,11 @@ function showLogin() {
         .getElementById("loginForm")
         .classList.remove("hidden");
 
+
     document
         .getElementById("signupForm")
         .classList.add("hidden");
+
 
     document
         .getElementById("forgotForm")
@@ -212,9 +302,11 @@ function showSignup() {
         .getElementById("loginForm")
         .classList.add("hidden");
 
+
     document
         .getElementById("signupForm")
         .classList.remove("hidden");
+
 
     document
         .getElementById("forgotForm")
@@ -232,9 +324,11 @@ function showForgot() {
         .getElementById("loginForm")
         .classList.add("hidden");
 
+
     document
         .getElementById("signupForm")
         .classList.add("hidden");
+
 
     document
         .getElementById("forgotForm")
@@ -246,12 +340,13 @@ function showForgot() {
 
 // ================= FORGOT PASSWORD =================
 
-function forgotPassword(event) {
+async function forgotPassword(event) {
 
     event.preventDefault();
 
 
-    let email = document
+    let email =
+        document
         .getElementById("forgotEmail")
         .value
         .trim()
@@ -266,24 +361,46 @@ function forgotPassword(event) {
     }
 
 
-    let user = users.find(function(user) {
+    try {
 
-        return user.email === email;
+        const { error } =
+            await supabase.auth
+            .resetPasswordForEmail(
+                email,
+                {
 
-    });
+                    redirectTo:
+                        window.location.origin +
+                        "/index.html"
+
+                }
+            );
 
 
-    if (user) {
+        if (error) {
 
-        alert("Password reset option available.");
+            alert(error.message);
+            return;
+
+        }
+
+
+        alert(
+            "Password reset email sent."
+        );
+
 
         showLogin();
 
+
     }
+    catch (error) {
 
-    else {
+        console.error(error);
 
-        alert("No account found with this email.");
+        alert(
+            "Something went wrong."
+        );
 
     }
 
@@ -293,21 +410,59 @@ function forgotPassword(event) {
 
 // ================= LOGOUT =================
 
-function logout() {
+async function logout() {
 
-    localStorage.removeItem("loggedInUser");
+    try {
+
+        await supabase.auth.signOut();
+
+    }
+    catch (error) {
+
+        console.error(error);
+
+    }
+
+
+    localStorage.removeItem(
+        "loggedInUser"
+    );
 
 }
+
+
+
 // ================= SAVE TRIP =================
 
 function saveTrip(event) {
 
     event.preventDefault();
 
-    let tripName = document.getElementById("tripName").value.trim();
-    let startDate = document.getElementById("startDate").value;
-    let endDate = document.getElementById("endDate").value;
-    let description = document.getElementById("tripDescription").value.trim();
+
+    let tripName =
+        document
+        .getElementById("tripName")
+        .value
+        .trim();
+
+
+    let startDate =
+        document
+        .getElementById("startDate")
+        .value;
+
+
+    let endDate =
+        document
+        .getElementById("endDate")
+        .value;
+
+
+    let description =
+        document
+        .getElementById("tripDescription")
+        .value
+        .trim();
 
 
     // Basic validation
@@ -340,7 +495,10 @@ function saveTrip(event) {
 
     if (endDate < startDate) {
 
-        alert("End date cannot be before start date.");
+        alert(
+            "End date cannot be before start date."
+        );
+
         return;
 
     }
@@ -366,15 +524,17 @@ function saveTrip(event) {
     // Get existing trips
 
     let trips =
-        JSON.parse(localStorage.getItem("trips")) || [];
+        JSON.parse(
+            localStorage.getItem("trips")
+        ) || [];
 
 
-    // Add new trip
+    // Add trip
 
     trips.push(trip);
 
 
-    // Save trips
+    // Save trip
 
     localStorage.setItem(
         "trips",
@@ -382,57 +542,79 @@ function saveTrip(event) {
     );
 
 
-    alert("Trip saved successfully!");
+    alert(
+        "Trip saved successfully!"
+    );
 
 
     // Go to My Trips
-    window.location.href = "my-trips.html";
+
+    window.location.href =
+        "my-trips.html";
 
 }
+
 
 
 // ================= GO BACK =================
 
 function goBack() {
 
-    window.location.href = "dashboard.html";
+    window.location.href =
+        "dashboard.html";
 
 }
+
+
 
 // ================= LOAD MY TRIPS =================
 
 function loadTrips() {
 
     let trips =
-        JSON.parse(localStorage.getItem("trips")) || [];
+        JSON.parse(
+            localStorage.getItem("trips")
+        ) || [];
+
 
     let container =
-        document.getElementById("tripsContainer");
+        document.getElementById(
+            "tripsContainer"
+        );
+
 
     let noTrips =
-        document.getElementById("noTrips");
+        document.getElementById(
+            "noTrips"
+        );
 
 
     if (trips.length === 0) {
 
-        noTrips.style.display = "block";
+        noTrips.style.display =
+            "block";
 
         return;
 
     }
 
 
-    noTrips.style.display = "none";
+    noTrips.style.display =
+        "none";
 
 
-    container.innerHTML = "";
+    container.innerHTML =
+        "";
 
 
     trips.forEach(function(trip) {
 
-        let card = document.createElement("div");
+        let card =
+            document.createElement("div");
 
-        card.className = "trip-list-card";
+
+        card.className =
+            "trip-list-card";
 
 
         card.innerHTML = `
@@ -453,7 +635,10 @@ function loadTrips() {
                 </p>
 
                 <p>
-                    ${trip.description || "No description added."}
+                    ${
+                        trip.description ||
+                        "No description added."
+                    }
                 </p>
 
             </div>
@@ -466,6 +651,7 @@ function loadTrips() {
                 >
                     View
                 </button>
+
 
                 <button
                     onclick="deleteTrip(${trip.id})"
@@ -486,19 +672,23 @@ function loadTrips() {
 }
 
 
+
 // ================= DELETE TRIP =================
 
 function deleteTrip(id) {
 
     let trips =
-        JSON.parse(localStorage.getItem("trips")) || [];
+        JSON.parse(
+            localStorage.getItem("trips")
+        ) || [];
 
 
-    trips = trips.filter(function(trip) {
+    trips =
+        trips.filter(function(trip) {
 
-        return trip.id !== id;
+            return trip.id !== id;
 
-    });
+        });
 
 
     localStorage.setItem(
@@ -512,6 +702,7 @@ function deleteTrip(id) {
 }
 
 
+
 // ================= VIEW TRIP =================
 
 function viewTrip(id) {
@@ -521,32 +712,50 @@ function viewTrip(id) {
         id
     );
 
-    window.location.href = "itinerary.html";
+
+    window.location.href =
+        "itinerary.html";
 
 }
 
+
+
 // ================= RUN ON MY TRIPS PAGE =================
 
-if (document.getElementById("tripsContainer")) {
+if (
+    document.getElementById(
+        "tripsContainer"
+    )
+) {
 
     loadTrips();
 
 }
+
+
 
 // ================= ADD STOP =================
 
 function addStop() {
 
     let container =
-        document.getElementById("stopsContainer");
+        document.getElementById(
+            "stopsContainer"
+        );
+
 
     let stopCount =
-        container.querySelectorAll(".stop-card").length + 1;
+        container.querySelectorAll(
+            ".stop-card"
+        ).length + 1;
 
 
-    let stop = document.createElement("div");
+    let stop =
+        document.createElement("div");
 
-    stop.className = "stop-card";
+
+    stop.className =
+        "stop-card";
 
 
     stop.innerHTML = `
@@ -569,31 +778,38 @@ function addStop() {
                     City
                 </label>
 
+
                 <select>
 
                     <option value="">
                         Select a city
                     </option>
 
+
                     <option value="Paris">
                         Paris, France
                     </option>
+
 
                     <option value="London">
                         London, United Kingdom
                     </option>
 
+
                     <option value="Tokyo">
                         Tokyo, Japan
                     </option>
+
 
                     <option value="Dubai">
                         Dubai, UAE
                     </option>
 
+
                     <option value="New York">
                         New York, USA
                     </option>
+
 
                     <option value="Singapore">
                         Singapore
@@ -612,7 +828,9 @@ function addStop() {
                         Start Date
                     </label>
 
-                    <input type="date">
+                    <input
+                        type="date"
+                    >
 
                 </div>
 
@@ -623,7 +841,9 @@ function addStop() {
                         End Date
                     </label>
 
-                    <input type="date">
+                    <input
+                        type="date"
+                    >
 
                 </div>
 
@@ -636,9 +856,13 @@ function addStop() {
                     Activities
                 </label>
 
+
                 <div class="activity-list">
 
-                    <label class="activity-option">
+
+                    <label
+                        class="activity-option"
+                    >
 
                         <input
                             type="checkbox"
@@ -650,7 +874,9 @@ function addStop() {
                     </label>
 
 
-                    <label class="activity-option">
+                    <label
+                        class="activity-option"
+                    >
 
                         <input
                             type="checkbox"
@@ -662,7 +888,9 @@ function addStop() {
                     </label>
 
 
-                    <label class="activity-option">
+                    <label
+                        class="activity-option"
+                    >
 
                         <input
                             type="checkbox"
@@ -674,7 +902,9 @@ function addStop() {
                     </label>
 
 
-                    <label class="activity-option">
+                    <label
+                        class="activity-option"
+                    >
 
                         <input
                             type="checkbox"
@@ -726,17 +956,26 @@ function addStop() {
     container.appendChild(stop);
 
 }
+
+
+
 // ================= DELETE STOP =================
 
 function removeStop(button) {
 
-    let stop = button.closest(".stop-card");
+    let stop =
+        button.closest(
+            ".stop-card"
+        );
+
 
     stop.remove();
+
 
     updateStopNumbers();
 
 }
+
 
 
 // ================= MOVE UP =================
@@ -744,7 +983,10 @@ function removeStop(button) {
 function moveUp(button) {
 
     let currentStop =
-        button.closest(".stop-card");
+        button.closest(
+            ".stop-card"
+        );
+
 
     let previousStop =
         currentStop.previousElementSibling;
@@ -757,6 +999,7 @@ function moveUp(button) {
             previousStop
         );
 
+
         updateStopNumbers();
 
     }
@@ -764,12 +1007,16 @@ function moveUp(button) {
 }
 
 
+
 // ================= MOVE DOWN =================
 
 function moveDown(button) {
 
     let currentStop =
-        button.closest(".stop-card");
+        button.closest(
+            ".stop-card"
+        );
+
 
     let nextStop =
         currentStop.nextElementSibling;
@@ -782,6 +1029,7 @@ function moveDown(button) {
             currentStop
         );
 
+
         updateStopNumbers();
 
     }
@@ -789,25 +1037,38 @@ function moveDown(button) {
 }
 
 
+
 // ================= UPDATE STOP NUMBERS =================
 
 function updateStopNumbers() {
 
     let stops =
-        document.querySelectorAll(".stop-card");
+        document.querySelectorAll(
+            ".stop-card"
+        );
 
 
-    stops.forEach(function(stop, index) {
+    stops.forEach(
+        function(stop, index) {
 
-        stop.querySelector(".stop-number").innerText =
-            index + 1;
+            stop.querySelector(
+                ".stop-number"
+            ).innerText =
+                index + 1;
 
-        stop.querySelector("h2").innerText =
-            "Stop " + (index + 1);
 
-    });
+            stop.querySelector(
+                "h2"
+            ).innerText =
+                "Stop " +
+                (index + 1);
+
+        }
+    );
 
 }
+
+
 
 // ================= SAVE ITINERARY =================
 
@@ -815,62 +1076,84 @@ function saveItinerary() {
 
     let stops = [];
 
+
     let stopCards =
-        document.querySelectorAll(".stop-card");
+        document.querySelectorAll(
+            ".stop-card"
+        );
 
 
-    stopCards.forEach(function(card) {
+    stopCards.forEach(
+        function(card) {
 
-        let city =
-            card.querySelector("select").value;
-
-        let dates =
-            card.querySelectorAll('input[type="date"]');
-
-        let startDate =
-            dates[0].value;
-
-        let endDate =
-            dates[1].value;
+            let city =
+                card.querySelector(
+                    "select"
+                ).value;
 
 
-        let checkedActivities =
-            card.querySelectorAll(
-                '.activity-option input[type="checkbox"]:checked'
+            let dates =
+                card.querySelectorAll(
+                    'input[type="date"]'
+                );
+
+
+            let startDate =
+                dates[0].value;
+
+
+            let endDate =
+                dates[1].value;
+
+
+            let checkedActivities =
+                card.querySelectorAll(
+                    '.activity-option input[type="checkbox"]:checked'
+                );
+
+
+            let activities = [];
+
+
+            checkedActivities.forEach(
+                function(input) {
+
+                    activities.push(
+                        input.value
+                    );
+
+                }
             );
 
-        let activities = [];
 
+            if (city !== "") {
 
-        checkedActivities.forEach(function(input) {
+                stops.push({
 
-            activities.push(input.value);
+                    city: city,
 
-        });
+                    startDate:
+                        startDate,
 
+                    endDate:
+                        endDate,
 
-        if (city !== "") {
+                    activities:
+                        activities
 
-            stops.push({
+                });
 
-                city: city,
-
-                startDate: startDate,
-
-                endDate: endDate,
-
-                activities: activities
-
-            });
+            }
 
         }
-
-    });
+    );
 
 
     if (stops.length === 0) {
 
-        alert("Please select at least one city.");
+        alert(
+            "Please select at least one city."
+        );
 
         return;
 
@@ -883,6 +1166,8 @@ function saveItinerary() {
     );
 
 
-    alert("Itinerary saved successfully!");
+    alert(
+        "Itinerary saved successfully!"
+    );
 
 }
