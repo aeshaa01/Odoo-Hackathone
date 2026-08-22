@@ -7,7 +7,11 @@
 body {
     font-family: Arial, sans-serif;
     background-color: #FFF9F2;
+    color: #172B4D;
 }
+
+
+/* ================= MAIN CONTAINER ================= */
 
 .container {
     min-height: 100vh;
@@ -15,13 +19,15 @@ body {
 }
 
 
-/* LEFT SIDE */
+/* ================= LEFT SIDE ================= */
 
 .left {
     width: 50%;
     background-color: #0B3954;
     color: white;
-    padding: 80px;
+
+    padding: 70px;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -30,11 +36,11 @@ body {
 .left h1 {
     color: #FF7A3D;
     font-size: 42px;
-    margin-bottom: 50px;
+    margin-bottom: 45px;
 }
 
 .left h2 {
-    font-size: 40px;
+    font-size: 38px;
     line-height: 1.2;
     margin-bottom: 25px;
 }
@@ -43,22 +49,36 @@ body {
     font-size: 17px;
     line-height: 1.7;
     max-width: 500px;
+    color: #D9E8ED;
 }
 
 
-/* RIGHT SIDE */
+/* ================= RIGHT SIDE ================= */
 
 .right {
     width: 50%;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     padding: 40px;
+
+    background-color: #FFF9F2;
+
+    position: relative;
+    z-index: 1;
 }
+
+
+/* ================= FORMS ================= */
 
 .right > div {
     width: 100%;
     max-width: 420px;
+
+    position: relative;
+    z-index: 2;
 }
 
 .right h2 {
@@ -73,22 +93,42 @@ body {
 }
 
 
-/* FORM */
+/* ================= LABEL ================= */
 
 label {
     display: block;
+
     margin-top: 18px;
     margin-bottom: 7px;
+
     color: #172B4D;
+
     font-weight: bold;
 }
 
+
+/* ================= INPUT ================= */
+
 input {
+    display: block;
+
     width: 100%;
+
     padding: 13px;
+
     border: 1px solid #D9E2E8;
     border-radius: 6px;
+
+    background-color: white;
+
+    color: #172B4D;
+
     font-size: 15px;
+
+    position: relative;
+    z-index: 10;
+
+    pointer-events: auto;
 }
 
 input:focus {
@@ -97,97 +137,93 @@ input:focus {
 }
 
 
-/* BUTTON */
+/* ================= FORM ================= */
 
-button {
-    width: 100%;
-    margin-top: 25px;
-    padding: 14px;
-    border: none;
-    border-radius: 6px;
-
-    background-color: #FF7A3D;
-    color: white;
-
-    font-size: 16px;
-    font-weight: bold;
-
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: #e9662d;
+form {
+    position: relative;
+    z-index: 5;
 }
 
 
-/* LINKS */
+/* ================= FORGOT PASSWORD ================= */
 
 .forgot {
     text-align: right;
     margin-top: 10px;
 }
 
-a {
+.forgot a {
     color: #087E8B;
     text-decoration: none;
-    font-weight: bold;
+    font-size: 14px;
+    position: relative;
+    z-index: 10;
 }
+
+
+/* ================= BUTTON ================= */
+
+button {
+    width: 100%;
+
+    margin-top: 25px;
+    padding: 14px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #FF7A3D;
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    position: relative;
+    z-index: 10;
+}
+
+button:hover {
+    background-color: #E9652D;
+}
+
+
+/* ================= SWITCH LOGIN / SIGNUP ================= */
 
 .switch {
     text-align: center;
+
     margin-top: 25px;
+
     color: #6B7280;
 }
 
+.switch a {
+    color: #087E8B;
 
-/* HIDDEN */
+    text-decoration: none;
+
+    font-weight: bold;
+
+    position: relative;
+    z-index: 10;
+}
+
+
+/* ================= HIDDEN ================= */
 
 .hidden {
-    display: none;
+    display: none !important;
 }
 
 
-/* MOBILE */
-
-@media (max-width: 768px) {
-
-    .container {
-        flex-direction: column;
-    }
-
-    .left {
-        width: 100%;
-        padding: 40px;
-    }
-
-    .left h1 {
-        margin-bottom: 25px;
-        font-size: 32px;
-    }
-
-    .left h2 {
-        font-size: 28px;
-    }
-
-    .right {
-        width: 100%;
-        padding: 40px 25px;
-    }
-}
-
-/* DASHBOARD */
 /* ================= DASHBOARD ================= */
-
-body {
-    background-color: #FFF9F2;
-    color: #172B4D;
-}
-
-
-/* NAVBAR */
 
 .navbar {
     height: 70px;
+
     background-color: #0B3954;
 
     display: flex;
@@ -199,7 +235,9 @@ body {
 
 .logo {
     color: #FF7A3D;
+
     font-size: 25px;
+
     font-weight: bold;
 }
 
@@ -210,7 +248,9 @@ body {
 
 .navbar nav a {
     color: white;
+
     text-decoration: none;
+
     font-size: 15px;
 }
 
@@ -219,13 +259,14 @@ body {
 }
 
 
-/* DASHBOARD */
+/* ================= DASHBOARD CONTENT ================= */
 
 .dashboard {
     width: 86%;
     max-width: 1250px;
 
     margin: auto;
+
     padding: 40px 0;
 }
 
@@ -233,11 +274,18 @@ body {
     margin-bottom: 45px;
 }
 
+.dashboard h2 {
+    color: #0B3954;
 
-/* WELCOME */
+    margin-bottom: 20px;
+}
+
+
+/* ================= WELCOME ================= */
 
 .welcome-section {
     background-color: #0B3954;
+
     color: white;
 
     border-radius: 15px;
@@ -253,56 +301,32 @@ body {
 
 .welcome-section h1 {
     font-size: 36px;
+
     margin: 10px 0;
 }
 
 .welcome-section p {
     color: #D9E8ED;
+
     max-width: 600px;
+
     line-height: 1.6;
 }
 
 .small-text {
     color: #FF7A3D !important;
+
     font-size: 13px;
+
     font-weight: bold;
 }
 
 
-/* BUTTON */
-
-.dashboard button {
-    background-color: #FF7A3D;
-    color: white;
-
-    border: none;
-    border-radius: 7px;
-
-    padding: 12px 20px;
-
-    font-size: 14px;
-    font-weight: bold;
-
-    cursor: pointer;
-}
-
-.dashboard button:hover {
-    background-color: #e9652d;
-}
-
-
-/* HEADINGS */
-
-.dashboard h2 {
-    color: #0B3954;
-    margin-bottom: 20px;
-}
-
-
-/* QUICK ACTIONS */
+/* ================= DASHBOARD CARDS ================= */
 
 .card-container {
     display: flex;
+
     gap: 20px;
 }
 
@@ -310,6 +334,7 @@ body {
     background-color: white;
 
     border: 1px solid #E5E7EB;
+
     border-radius: 12px;
 
     padding: 25px;
@@ -319,52 +344,59 @@ body {
 
 .dashboard-card .icon {
     font-size: 30px;
+
     margin-bottom: 15px;
 }
 
 .dashboard-card h3 {
     color: #0B3954;
+
     margin-bottom: 10px;
 }
 
 .dashboard-card p {
     color: #6B7280;
+
     line-height: 1.5;
+
     min-height: 45px;
 }
 
-.dashboard-card button {
-    margin-top: 15px;
-}
 
-
-/* SECTION HEADING */
+/* ================= SECTION HEADING ================= */
 
 .section-heading {
     display: flex;
+
     justify-content: space-between;
+
     align-items: center;
 }
 
 .section-heading a {
     color: #087E8B;
+
     text-decoration: none;
+
     font-weight: bold;
 }
 
 
-/* RECENT TRIP */
+/* ================= RECENT TRIP ================= */
 
 .recent-trip {
     background-color: white;
 
     border: 1px solid #E5E7EB;
+
     border-radius: 12px;
 
     padding: 25px;
 
     display: flex;
+
     justify-content: space-between;
+
     align-items: center;
 }
 
@@ -374,17 +406,17 @@ body {
 
 .recent-trip p {
     color: #6B7280;
+
     margin-top: 8px;
 }
 
 
-/* DESTINATIONS */
+/* ================= DESTINATIONS ================= */
 
 .destination-container {
     display: grid;
 
-    grid-template-columns:
-        repeat(4, 1fr);
+    grid-template-columns: repeat(4, 1fr);
 
     gap: 20px;
 }
@@ -403,7 +435,9 @@ body {
     height: 130px;
 
     display: flex;
+
     justify-content: center;
+
     align-items: center;
 
     font-size: 55px;
@@ -435,11 +469,13 @@ body {
 
 .destination-content p {
     color: #6B7280;
+
     margin-top: 5px;
 }
 
 .destination-info {
     display: flex;
+
     justify-content: space-between;
 
     margin-top: 15px;
@@ -448,7 +484,7 @@ body {
 }
 
 
-/* BUDGET */
+/* ================= BUDGET ================= */
 
 .budget-card {
     background-color: #EAF7F8;
@@ -458,7 +494,9 @@ body {
     padding: 30px;
 
     display: flex;
+
     justify-content: space-between;
+
     align-items: center;
 }
 
@@ -468,6 +506,7 @@ body {
 
 .budget-card h3 {
     color: #087E8B;
+
     margin: 10px 0;
 }
 
@@ -476,7 +515,7 @@ body {
 }
 
 
-/* MOBILE */
+/* ================= MOBILE ================= */
 
 @media (max-width: 900px) {
 
@@ -490,18 +529,55 @@ body {
 
 }
 
+
+@media (max-width: 700px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .left {
+        width: 100%;
+
+        padding: 40px;
+    }
+
+    .right {
+        width: 100%;
+
+        padding: 40px 25px;
+    }
+
+    .left h1 {
+        font-size: 32px;
+
+        margin-bottom: 25px;
+    }
+
+    .left h2 {
+        font-size: 28px;
+    }
+
+}
+
+
 @media (max-width: 600px) {
 
     .navbar {
         height: auto;
+
         padding: 20px;
+
         flex-direction: column;
+
         gap: 15px;
     }
 
     .navbar nav {
         gap: 12px;
+
         flex-wrap: wrap;
+
         justify-content: center;
     }
 
@@ -511,7 +587,9 @@ body {
 
     .welcome-section {
         flex-direction: column;
+
         align-items: flex-start;
+
         padding: 25px;
     }
 
@@ -526,7 +604,9 @@ body {
     .recent-trip,
     .budget-card {
         flex-direction: column;
+
         align-items: flex-start;
+
         gap: 20px;
     }
 

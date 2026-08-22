@@ -1,24 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>GlobeTrotter - Travel Planning</title>
 
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
     <div class="container">
 
-        <!-- Left Side -->
+        <!-- LEFT SIDE -->
+
         <div class="left">
 
             <h1>GlobeTrotter</h1>
 
-            <h2>Plan your journey.<br>Explore the world.</h2>
+            <h2>
+                Plan your journey.<br>
+                Explore the world.
+            </h2>
 
             <p>
                 Create personalized multi-city trips,
@@ -29,39 +37,56 @@
         </div>
 
 
-        <!-- Right Side -->
+        <!-- RIGHT SIDE -->
+
         <div class="right">
 
-            <!-- Login Form -->
+
+            <!-- LOGIN FORM -->
+
             <div id="loginForm">
 
-                <h2>Welcome !</h2>
+                <h2>Welcome!</h2>
 
                 <p class="subtitle">
                     Login to continue your journey
                 </p>
 
+
                 <form onsubmit="login(event)">
 
                     <label>Email</label>
+
                     <input
                         type="email"
                         id="loginEmail"
                         placeholder="Enter your email"
+                        required
                     >
 
+
                     <label>Password</label>
+
                     <input
                         type="password"
                         id="loginPassword"
                         placeholder="Enter your password"
+                        minlength="6"
+                        required
                     >
 
+
                     <div class="forgot">
-                        <a href="#" onclick="showForgot()">
+
+                        <a
+                            href="#"
+                            onclick="showForgot(); return false;"
+                        >
                             Forgot Password?
                         </a>
+
                     </div>
+
 
                     <button type="submit">
                         Login
@@ -69,17 +94,26 @@
 
                 </form>
 
+
                 <p class="switch">
+
                     Don't have an account?
-                    <a href="#" onclick="showSignup()">
+
+                    <a
+                        href="#"
+                        onclick="showSignup(); return false;"
+                    >
                         Sign Up
                     </a>
+
                 </p>
 
             </div>
 
 
-            <!-- Signup Form -->
+
+            <!-- SIGNUP FORM -->
+
             <div id="signupForm" class="hidden">
 
                 <h2>Create Account</h2>
@@ -88,28 +122,40 @@
                     Start planning your next adventure
                 </p>
 
+
                 <form onsubmit="signup(event)">
 
+
                     <label>Name</label>
+
                     <input
                         type="text"
                         id="signupName"
                         placeholder="Enter your name"
+                        required
                     >
 
+
                     <label>Email</label>
+
                     <input
                         type="email"
                         id="signupEmail"
                         placeholder="Enter your email"
+                        required
                     >
 
+
                     <label>Password</label>
+
                     <input
                         type="password"
                         id="signupPassword"
                         placeholder="Enter password"
+                        minlength="6"
+                        required
                     >
+
 
                     <button type="submit">
                         Create Account
@@ -117,17 +163,26 @@
 
                 </form>
 
+
                 <p class="switch">
+
                     Already have an account?
-                    <a href="#" onclick="showLogin()">
+
+                    <a
+                        href="#"
+                        onclick="showLogin(); return false;"
+                    >
                         Login
                     </a>
+
                 </p>
 
             </div>
 
 
-            <!-- Forgot Password -->
+
+            <!-- FORGOT PASSWORD -->
+
             <div id="forgotForm" class="hidden">
 
                 <h2>Forgot Password?</h2>
@@ -136,7 +191,9 @@
                     Enter your email to reset your password
                 </p>
 
+
                 <form onsubmit="forgotPassword(event)">
+
 
                     <label>Email</label>
 
@@ -144,7 +201,9 @@
                         type="email"
                         id="forgotEmail"
                         placeholder="Enter your email"
+                        required
                     >
+
 
                     <button type="submit">
                         Reset Password
@@ -152,11 +211,18 @@
 
                 </form>
 
+
                 <p class="switch">
+
                     Remember your password?
-                    <a href="#" onclick="showLogin()">
+
+                    <a
+                        href="#"
+                        onclick="showLogin(); return false;"
+                    >
                         Login
                     </a>
+
                 </p>
 
             </div>
@@ -165,7 +231,9 @@
 
     </div>
 
+
     <script src="script.js"></script>
 
 </body>
+
 </html>
