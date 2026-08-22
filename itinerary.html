@@ -5,7 +5,8 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>GlobeTrotter - Itinerary Builder</title>
 
@@ -13,10 +14,11 @@
 
 </head>
 
+
 <body>
 
 
-    <!-- Navigation -->
+    <!-- ================= NAVIGATION ================= -->
 
     <header class="navbar">
 
@@ -26,15 +28,25 @@
 
         <nav>
 
-            <a href="dashboard.html">Home</a>
+            <a href="dashboard.html">
+                Home
+            </a>
 
-            <a href="my-trips.html">My Trips</a>
+            <a href="my-trips.html">
+                My Trips
+            </a>
 
-            <a href="#">Explore</a>
+            <a href="city-search.html">
+                Explore
+            </a>
 
-            <a href="#">Profile</a>
+            <a href="#">
+                Profile
+            </a>
 
-            <a href="index.html">Logout</a>
+            <a href="index.html">
+                Logout
+            </a>
 
         </nav>
 
@@ -42,7 +54,7 @@
 
 
 
-    <!-- Itinerary Builder -->
+    <!-- ================= ITINERARY ================= -->
 
     <main class="itinerary-page">
 
@@ -67,7 +79,10 @@
             </div>
 
 
-            <button onclick="addStop()">
+            <button
+                type="button"
+                onclick="addStop()"
+            >
                 + Add Stop
             </button>
 
@@ -75,187 +90,22 @@
 
 
 
-        <!-- Stops -->
+        <!-- ================= STOPS ================= -->
 
         <div id="stopsContainer">
-
-
-            <!-- STOP 1 -->
-
-            <div class="stop-card">
-
-                <div class="stop-number">
-                    1
-                </div>
-
-
-                <div class="stop-content">
-
-                    <h2>
-                        Stop 1
-                    </h2>
-
-
-                    <div class="form-group">
-
-                        <label>
-                            City
-                        </label>
-
-                        <select>
-
-                            <option value="">
-                                Select a city
-                            </option>
-
-                            <option>
-                                Paris, France
-                            </option>
-
-                            <option>
-                                London, United Kingdom
-                            </option>
-
-                            <option>
-                                Tokyo, Japan
-                            </option>
-
-                            <option>
-                                Dubai, UAE
-                            </option>
-
-                            <option>
-                                New York, USA
-                            </option>
-
-                            <option>
-                                Singapore
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-
-                    <div class="date-row">
-
-                        <div class="form-group">
-
-                            <label>
-                                Start Date
-                            </label>
-
-                            <input type="date">
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label>
-                                End Date
-                            </label>
-
-                            <input type="date">
-
-                        </div>
-
-                    </div>
-
-
-
-                    <div class="form-group">
-
-                        <label>
-                            Activities
-                        </label>
-
-                        <div class="activity-list">
-
-                            <label class="activity-option">
-
-                                <input type="checkbox">
-
-                                Sightseeing
-
-                            </label>
-
-
-                            <label class="activity-option">
-
-                                <input type="checkbox">
-
-                                Food Tour
-
-                            </label>
-
-
-                            <label class="activity-option">
-
-                                <input type="checkbox">
-
-                                Adventure
-
-                            </label>
-
-
-                            <label class="activity-option">
-
-                                <input type="checkbox">
-
-                                Shopping
-
-                            </label>
-
-                        </div>
-
-                    </div>
-
-
-
-                    <div class="stop-actions">
-
-                        <button
-                            type="button"
-                            onclick="moveUp(this)"
-                        >
-                            ↑ Move Up
-                        </button>
-
-
-                        <button
-                            type="button"
-                            onclick="moveDown(this)"
-                        >
-                            ↓ Move Down
-                        </button>
-
-
-                        <button
-                            type="button"
-                            class="delete-button"
-                            onclick="removeStop(this)"
-                        >
-                            Delete
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
 
         </div>
 
 
+
+        <!-- ================= BUTTONS ================= -->
 
         <div class="itinerary-buttons">
 
             <button
                 type="button"
                 class="cancel-button"
-                onclick="window.location.href='my-trips.html'"
+                onclick="goBack()"
             >
                 Back to My Trips
             </button>
@@ -270,18 +120,322 @@
 
         </div>
 
+
     </main>
 
 
 
-    <!-- ITINERARY FUNCTIONS -->
+    <!-- ================= JAVASCRIPT ================= -->
 
     <script>
+
+
+        // ==========================================
+        // CREATE A STOP
+        // ==========================================
+
+        function createStop(
+            city = "",
+            startDate = "",
+            endDate = "",
+            activities = []
+        ) {
+
+
+            let container =
+                document.getElementById(
+                    "stopsContainer"
+                );
+
+
+            let number =
+                container.querySelectorAll(
+                    ".stop-card"
+                ).length + 1;
+
+
+            let stop =
+                document.createElement("div");
+
+
+            stop.className =
+                "stop-card";
+
+
+            stop.innerHTML = `
+
+                <div class="stop-number">
+                    ${number}
+                </div>
+
+
+                <div class="stop-content">
+
+                    <h2>
+                        Stop ${number}
+                    </h2>
+
+
+                    <!-- CITY -->
+
+                    <div class="form-group">
+
+                        <label>
+                            City
+                        </label>
+
+
+                        <select>
+
+                            <option value="">
+                                Select a city
+                            </option>
+
+                            <option value="Paris, France">
+                                Paris, France
+                            </option>
+
+                            <option value="London, United Kingdom">
+                                London, United Kingdom
+                            </option>
+
+                            <option value="Tokyo, Japan">
+                                Tokyo, Japan
+                            </option>
+
+                            <option value="Dubai, UAE">
+                                Dubai, UAE
+                            </option>
+
+                            <option value="New York, USA">
+                                New York, USA
+                            </option>
+
+                            <option value="Singapore">
+                                Singapore
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- DATES -->
+
+                    <div class="date-row">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Start Date
+                            </label>
+
+                            <input
+                                type="date"
+                                value="${startDate}"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                End Date
+                            </label>
+
+                            <input
+                                type="date"
+                                value="${endDate}"
+                            >
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- ACTIVITIES -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Activities
+                        </label>
+
+
+                        <div class="activity-list">
+
+
+                            <label class="activity-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="Sightseeing"
+                                    ${activities.includes("Sightseeing") ? "checked" : ""}
+                                >
+
+                                Sightseeing
+
+                            </label>
+
+
+
+                            <label class="activity-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="Food Tour"
+                                    ${activities.includes("Food Tour") ? "checked" : ""}
+                                >
+
+                                Food Tour
+
+                            </label>
+
+
+
+                            <label class="activity-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="Adventure"
+                                    ${activities.includes("Adventure") ? "checked" : ""}
+                                >
+
+                                Adventure
+
+                            </label>
+
+
+
+                            <label class="activity-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="Shopping"
+                                    ${activities.includes("Shopping") ? "checked" : ""}
+                                >
+
+                                Shopping
+
+                            </label>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="stop-actions">
+
+
+                        <button
+                            type="button"
+                            onclick="moveUp(this)"
+                        >
+                            ↑ Move Up
+                        </button>
+
+
+                        <button
+                            type="button"
+                            onclick="moveDown(this)"
+                        >
+                            ↓ Move Down
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="delete-button"
+                            onclick="removeStop(this)"
+                        >
+                            Delete
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+            `;
+
+
+            container.appendChild(stop);
+
+
+            // Set city after creating the element
+
+            let select =
+                stop.querySelector("select");
+
+
+            select.value = city;
+
+
+            // Automatically save changes
+
+            addAutoSaveEvents(stop);
+
+        }
+
+
+
+        // ==========================================
+        // ADD STOP
+        // ==========================================
+
+        function addStop() {
+
+            createStop();
+
+            saveDraft();
+
+        }
+
+
+
+        // ==========================================
+        // DELETE STOP
+        // ==========================================
+
+        function removeStop(button) {
+
+            let stop =
+                button.closest(".stop-card");
+
+
+            if (stop) {
+
+                stop.remove();
+
+                updateNumbers();
+
+                saveDraft();
+
+            }
+
+        }
+
+
+
+        // ==========================================
+        // MOVE UP
+        // ==========================================
 
         function moveUp(button) {
 
             let currentStop =
                 button.closest(".stop-card");
+
 
             let previousStop =
                 currentStop.previousElementSibling;
@@ -294,7 +448,10 @@
                     previousStop
                 );
 
+
                 updateNumbers();
+
+                saveDraft();
 
             }
 
@@ -302,10 +459,15 @@
 
 
 
+        // ==========================================
+        // MOVE DOWN
+        // ==========================================
+
         function moveDown(button) {
 
             let currentStop =
                 button.closest(".stop-card");
+
 
             let nextStop =
                 currentStop.nextElementSibling;
@@ -318,7 +480,10 @@
                     currentStop
                 );
 
+
                 updateNumbers();
+
+                saveDraft();
 
             }
 
@@ -326,19 +491,32 @@
 
 
 
+        // ==========================================
+        // UPDATE STOP NUMBERS
+        // ==========================================
+
         function updateNumbers() {
 
             let stops =
-                document.querySelectorAll(".stop-card");
+                document.querySelectorAll(
+                    ".stop-card"
+                );
 
 
             stops.forEach(function(stop, index) {
 
-                stop.querySelector(".stop-number").innerText =
+
+                stop.querySelector(
+                    ".stop-number"
+                ).innerText =
                     index + 1;
 
-                stop.querySelector("h2").innerText =
+
+                stop.querySelector(
+                    "h2"
+                ).innerText =
                     "Stop " + (index + 1);
+
 
             });
 
@@ -346,12 +524,283 @@
 
 
 
-        function removeStop(button) {
+        // ==========================================
+        // GET CURRENT STOPS
+        // ==========================================
 
-            let stop =
-                button.closest(".stop-card");
+        function getCurrentStops() {
 
-            stop.remove();
+            let stops = [];
+
+
+            document
+                .querySelectorAll(".stop-card")
+                .forEach(function(card) {
+
+
+                    let city =
+                        card.querySelector(
+                            "select"
+                        ).value;
+
+
+                    let dates =
+                        card.querySelectorAll(
+                            'input[type="date"]'
+                        );
+
+
+                    let activities = [];
+
+
+                    card
+                        .querySelectorAll(
+                            '.activity-option input:checked'
+                        )
+                        .forEach(function(input) {
+
+                            activities.push(
+                                input.value
+                            );
+
+                        });
+
+
+                    stops.push({
+
+                        city: city,
+
+                        startDate:
+                            dates[0].value,
+
+                        endDate:
+                            dates[1].value,
+
+                        activities:
+                            activities
+
+                    });
+
+
+                });
+
+
+            return stops;
+
+        }
+
+
+
+        // ==========================================
+        // SAVE DRAFT
+        // ==========================================
+
+        function saveDraft() {
+
+            let stops =
+                getCurrentStops();
+
+
+            localStorage.setItem(
+                "itineraryDraft",
+                JSON.stringify(stops)
+            );
+
+        }
+
+
+
+        // ==========================================
+        // AUTO SAVE WHEN USER CHANGES DATA
+        // ==========================================
+
+        function addAutoSaveEvents(stop) {
+
+            stop
+                .querySelectorAll(
+                    "select, input"
+                )
+                .forEach(function(element) {
+
+                    element.addEventListener(
+                        "change",
+                        saveDraft
+                    );
+
+                });
+
+        }
+
+
+
+        // ==========================================
+        // SAVE FINAL ITINERARY
+        // ==========================================
+
+        function saveItinerary() {
+
+            let stops =
+                getCurrentStops();
+
+
+            let validStops =
+                stops.filter(function(stop) {
+
+                    return stop.city !== "";
+
+                });
+
+
+            if (validStops.length === 0) {
+
+                alert(
+                    "Please select at least one city."
+                );
+
+                return;
+
+            }
+
+
+            localStorage.setItem(
+                "itineraryStops",
+                JSON.stringify(validStops)
+            );
+
+
+            localStorage.removeItem(
+                "itineraryDraft"
+            );
+
+
+            alert(
+                "Itinerary saved successfully!"
+            );
+
+
+            window.location.href =
+                "itinerary-view.html";
+
+        }
+
+
+
+        // ==========================================
+        // BACK TO MY TRIPS
+        // ==========================================
+
+        function goBack() {
+
+            saveDraft();
+
+            window.location.href =
+                "my-trips.html";
+
+        }
+
+
+
+        // ==========================================
+        // LOAD SAVED DATA
+        // ==========================================
+
+        function loadItinerary() {
+
+
+            let container =
+                document.getElementById(
+                    "stopsContainer"
+                );
+
+
+            container.innerHTML = "";
+
+
+
+            // First check draft
+
+            let draft =
+                JSON.parse(
+                    localStorage.getItem(
+                        "itineraryDraft"
+                    )
+                ) || [];
+
+
+
+            // If no draft, check saved itinerary
+
+            let saved =
+                JSON.parse(
+                    localStorage.getItem(
+                        "itineraryStops"
+                    )
+                ) || [];
+
+
+
+            let stops =
+                draft.length > 0
+                    ? draft
+                    : saved;
+
+
+
+            // Load old stops
+
+            stops.forEach(function(stop) {
+
+                createStop(
+                    stop.city,
+                    stop.startDate,
+                    stop.endDate,
+                    stop.activities
+                );
+
+            });
+
+
+
+            // Check whether a city came from
+            // City Details
+
+            let cityToAdd =
+                localStorage.getItem(
+                    "cityToAdd"
+                );
+
+
+            if (cityToAdd) {
+
+                createStop(
+                    cityToAdd
+                );
+
+
+                localStorage.removeItem(
+                    "cityToAdd"
+                );
+
+
+                saveDraft();
+
+            }
+
+
+
+            // If nothing exists,
+            // create first empty stop
+
+            if (
+                container.querySelectorAll(
+                    ".stop-card"
+                ).length === 0
+            ) {
+
+                createStop();
+
+            }
+
 
             updateNumbers();
 
@@ -359,190 +808,12 @@
 
 
 
-        function addStop() {
+        // ==========================================
+        // START PAGE
+        // ==========================================
 
-            let container =
-                document.getElementById("stopsContainer");
+        loadItinerary();
 
-
-            let number =
-                container.querySelectorAll(".stop-card").length + 1;
-
-
-            let stop =
-                document.createElement("div");
-
-
-            stop.className = "stop-card";
-
-
-            stop.innerHTML = `
-
-                <div class="stop-number">
-                    ${number}
-                </div>
-
-                <div class="stop-content">
-
-                    <h2>
-                        Stop ${number}
-                    </h2>
-
-                    <div class="form-group">
-
-                        <label>
-                            City
-                        </label>
-
-                        <select>
-
-                            <option>
-                                Select a city
-                            </option>
-
-                            <option>
-                                Paris, France
-                            </option>
-
-                            <option>
-                                London, United Kingdom
-                            </option>
-
-                            <option>
-                                Tokyo, Japan
-                            </option>
-
-                            <option>
-                                Dubai, UAE
-                            </option>
-
-                            <option>
-                                New York, USA
-                            </option>
-
-                            <option>
-                                Singapore
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <div class="date-row">
-
-                        <div class="form-group">
-
-                            <label>
-                                Start Date
-                            </label>
-
-                            <input type="date">
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label>
-                                End Date
-                            </label>
-
-                            <input type="date">
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label>
-                            Activities
-                        </label>
-
-                        <div class="activity-list">
-
-                            <label class="activity-option">
-
-                                <input type="checkbox">
-
-                                Sightseeing
-
-                            </label>
-
-                            <label class="activity-option">
-
-                                <input type="checkbox">
-
-                                Food Tour
-
-                            </label>
-
-                            <label class="activity-option">
-
-                                <input type="checkbox">
-
-                                Adventure
-
-                            </label>
-
-                            <label class="activity-option">
-
-                                <input type="checkbox">
-
-                                Shopping
-
-                            </label>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="stop-actions">
-
-                        <button
-                            type="button"
-                            onclick="moveUp(this)"
-                        >
-                            ↑ Move Up
-                        </button>
-
-                        <button
-                            type="button"
-                            onclick="moveDown(this)"
-                        >
-                            ↓ Move Down
-                        </button>
-
-                        <button
-                            type="button"
-                            class="delete-button"
-                            onclick="removeStop(this)"
-                        >
-                            Delete
-                        </button>
-
-                    </div>
-
-                </div>
-
-            `;
-
-
-            container.appendChild(stop);
-
-        }
-
-
-
-        function saveItinerary() {
-
-            alert("Itinerary saved successfully!");
-            window.location.href = "itinerary-view.html";
-
-        }
 
     </script>
 

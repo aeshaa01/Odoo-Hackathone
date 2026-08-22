@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GlobeTrotter - City Details</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        GlobeTrotter
+    </div>
+
+    <nav>
+
+        <a href="dashboard.html">
+            Home
+        </a>
+
+        <a href="my-trips.html">
+            My Trips
+        </a>
+
+        <a href="city-search.html">
+            Explore
+        </a>
+
+        <a href="#">
+            Profile
+        </a>
+
+        <a href="index.html">
+            Logout
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main class="city-details-page">
+
+
+    <section class="city-details-header">
+
+        <div
+            id="cityEmoji"
+            class="city-details-image"
+        >
+            🌍
+        </div>
+
+        <div>
+
+            <p class="small-text">
+                EXPLORE DESTINATION
+            </p>
+
+            <h1 id="cityName">
+                City
+            </h1>
+
+            <p id="cityCountry">
+                Country
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section class="details-section">
+
+        <h2>
+            About the City
+        </h2>
+
+        <p id="cityDescription"></p>
+
+    </section>
+
+
+    <section class="details-section">
+
+        <h2>
+            Popular Places
+        </h2>
+
+        <div
+            id="placesContainer"
+            class="details-card-container"
+        ></div>
+
+    </section>
+
+
+    <section class="details-section">
+
+        <h2>
+            Popular Activities
+        </h2>
+
+        <div
+            id="activitiesContainer"
+            class="details-card-container"
+        ></div>
+
+    </section>
+
+
+    <section class="details-section">
+
+        <h2>
+            Estimated Costs
+        </h2>
+
+        <div class="cost-card">
+
+            <div>
+                💰
+                <strong>
+                    Daily Budget
+                </strong>
+            </div>
+
+            <h2 id="cityCost">
+                $$$
+            </h2>
+
+        </div>
+
+    </section>
+
+
+    <div class="city-details-buttons">
+
+        <button
+            onclick="window.location.href='city-search.html'"
+        >
+            ← Back to Cities
+        </button>
+
+        <button onclick="addCityToTrip()">
+            + Add to Trip
+        </button>
+
+    </div>
+
+</main>
+
+
+<script>
+
+let cityData = {
+
+    Paris: {
+
+        country: "France",
+        emoji: "🇫🇷",
+
+        description:
+            "Paris is known for iconic landmarks, museums, art, culture and world-famous food.",
+
+        places: [
+            "Eiffel Tower",
+            "Louvre Museum",
+            "Notre-Dame"
+        ],
+
+        activities: [
+            "Sightseeing",
+            "Food Tour",
+            "Museum Visit"
+        ],
+
+        cost: "$$$"
+
+    },
+
+
+    Tokyo: {
+
+        country: "Japan",
+        emoji: "🇯🇵",
+
+        description:
+            "Tokyo combines modern city life with traditional temples, unique food, shopping and Japanese culture.",
+
+        places: [
+            "Tokyo Tower",
+            "Shibuya Crossing",
+            "Senso-ji Temple"
+        ],
+
+        activities: [
+            "City Tour",
+            "Food Tour",
+            "Shopping"
+        ],
+
+        cost: "$$$"
+
+    },
+
+
+    Dubai: {
+
+        country: "United Arab Emirates",
+        emoji: "🇦🇪",
+
+        description:
+            "Dubai offers modern architecture, luxury shopping, desert experiences and exciting entertainment.",
+
+        places: [
+            "Burj Khalifa",
+            "Dubai Mall",
+            "Palm Jumeirah"
+        ],
+
+        activities: [
+            "Desert Safari",
+            "Shopping",
+            "Sightseeing"
+        ],
+
+        cost: "$$$"
+
+    },
+
+
+    London: {
+
+        country: "United Kingdom",
+        emoji: "🇬🇧",
+
+        description:
+            "London offers historic landmarks, museums, parks, royal attractions and diverse cultural experiences.",
+
+        places: [
+            "Big Ben",
+            "Tower Bridge",
+            "London Eye"
+        ],
+
+        activities: [
+            "City Tour",
+            "Museum Visit",
+            "River Cruise"
+        ],
+
+        cost: "$$$"
+
+    }
+
+};
+
+
+function loadCityDetails() {
+
+    let selectedCity =
+        localStorage.getItem("selectedCity");
+
+    let city =
+        cityData[selectedCity];
+
+    if (!city) {
+
+        document.getElementById("cityName")
+            .innerText = "City Not Found";
+
+        return;
+
+    }
+
+
+    document.getElementById("cityName")
+        .innerText = selectedCity;
+
+    document.getElementById("cityCountry")
+        .innerText = city.country;
+
+    document.getElementById("cityEmoji")
+        .innerText = city.emoji;
+
+    document.getElementById("cityDescription")
+        .innerText = city.description;
+
+    document.getElementById("cityCost")
+        .innerText = city.cost;
+
+
+    let places =
+        document.getElementById("placesContainer");
+
+    places.innerHTML = "";
+
+    city.places.forEach(function(place) {
+
+        places.innerHTML += `
+
+            <div class="details-card">
+
+                <span>📍</span>
+
+                <h3>
+                    ${place}
+                </h3>
+
+            </div>
+
+        `;
+
+    });
+
+
+    let activities =
+        document.getElementById("activitiesContainer");
+
+    activities.innerHTML = "";
+
+    city.activities.forEach(function(activity) {
+
+        activities.innerHTML += `
+
+            <div class="details-card">
+
+                <span>✨</span>
+
+                <h3>
+                    ${activity}
+                </h3>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+function addCityToTrip() {
+
+    let city =
+        localStorage.getItem("selectedCity");
+
+    if (!city) {
+
+        alert("Please select a city first.");
+        return;
+
+    }
+
+    localStorage.setItem(
+        "cityToAdd",
+        city
+    );
+
+    window.location.href =
+        "itinerary.html";
+
+}
+
+
+loadCityDetails();
+
+</script>
+
+</body>
+</html>

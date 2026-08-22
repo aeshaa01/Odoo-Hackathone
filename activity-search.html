@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GlobeTrotter - Activities</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            GlobeTrotter
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                Home
+            </a>
+
+            <a href="my-trips.html">
+                My Trips
+            </a>
+
+            <a href="city-search.html">
+                Explore
+            </a>
+
+            <a href="#">
+                Profile
+            </a>
+
+            <a href="index.html">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- Activity Search -->
+
+    <main class="activity-page">
+
+
+        <section class="activity-header">
+
+            <p class="small-text">
+                DISCOVER EXPERIENCES
+            </p>
+
+            <h1>
+                Find Things To Do
+            </h1>
+
+            <p>
+                Discover activities and experiences
+                for your trip.
+            </p>
+
+
+            <!-- Search -->
+
+            <div class="activity-search-box">
+
+                <input
+                    type="text"
+                    id="activitySearch"
+                    placeholder="Search activities..."
+                    onkeyup="filterActivities()"
+                >
+
+                <button onclick="filterActivities()">
+                    Search
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Filters -->
+
+        <section class="activity-filters">
+
+            <h2>
+                Filters
+            </h2>
+
+
+            <div class="filter-row">
+
+
+                <div>
+
+                    <label>
+                        Type
+                    </label>
+
+                    <select
+                        id="typeFilter"
+                        onchange="filterActivities()"
+                    >
+
+                        <option value="all">
+                            All
+                        </option>
+
+                        <option value="Sightseeing">
+                            Sightseeing
+                        </option>
+
+                        <option value="Food">
+                            Food
+                        </option>
+
+                        <option value="Adventure">
+                            Adventure
+                        </option>
+
+                        <option value="Shopping">
+                            Shopping
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Cost
+                    </label>
+
+                    <select
+                        id="costFilter"
+                        onchange="filterActivities()"
+                    >
+
+                        <option value="all">
+                            All
+                        </option>
+
+                        <option value="$">
+                            $
+                        </option>
+
+                        <option value="$$">
+                            $$
+                        </option>
+
+                        <option value="$$$">
+                            $$$
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Duration
+                    </label>
+
+                    <select
+                        id="durationFilter"
+                        onchange="filterActivities()"
+                    >
+
+                        <option value="all">
+                            All
+                        </option>
+
+                        <option value="short">
+                            Under 2 hours
+                        </option>
+
+                        <option value="medium">
+                            2 - 4 hours
+                        </option>
+
+                        <option value="long">
+                            4+ hours
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Activities -->
+
+        <section>
+
+            <h2>
+                Popular Activities
+            </h2>
+
+
+            <div
+                id="activityContainer"
+                class="activity-container"
+            >
+
+
+                <!-- Activity 1 -->
+
+                <div
+                    class="activity-card"
+                    data-name="eiffel tower sightseeing"
+                    data-type="Sightseeing"
+                    data-cost="$$"
+                    data-duration="medium"
+                >
+
+                    <div class="activity-image">
+                        🗼
+                    </div>
+
+                    <div class="activity-content">
+
+                        <h3>
+                            Eiffel Tower Sightseeing
+                        </h3>
+
+                        <p>
+                            Enjoy amazing views of Paris
+                            from the Eiffel Tower.
+                        </p>
+
+                        <div class="activity-info">
+
+                            <span>
+                                👁 Sightseeing
+                            </span>
+
+                            <span>
+                                ⏱ 3 hours
+                            </span>
+
+                            <span>
+                                💰 $$
+                            </span>
+
+                        </div>
+
+                        <button
+                            onclick="addActivity('Eiffel Tower Sightseeing')"
+                        >
+                            + Add Activity
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Activity 2 -->
+
+                <div
+                    class="activity-card"
+                    data-name="food tour"
+                    data-type="Food"
+                    data-cost="$$"
+                    data-duration="medium"
+                >
+
+                    <div class="activity-image">
+                        🍜
+                    </div>
+
+                    <div class="activity-content">
+
+                        <h3>
+                            Food Tour
+                        </h3>
+
+                        <p>
+                            Explore local food and
+                            traditional dishes.
+                        </p>
+
+                        <div class="activity-info">
+
+                            <span>
+                                🍴 Food
+                            </span>
+
+                            <span>
+                                ⏱ 3 hours
+                            </span>
+
+                            <span>
+                                💰 $$
+                            </span>
+
+                        </div>
+
+                        <button
+                            onclick="addActivity('Food Tour')"
+                        >
+                            + Add Activity
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Activity 3 -->
+
+                <div
+                    class="activity-card"
+                    data-name="desert safari"
+                    data-type="Adventure"
+                    data-cost="$$$"
+                    data-duration="long"
+                >
+
+                    <div class="activity-image">
+                        🏜️
+                    </div>
+
+                    <div class="activity-content">
+
+                        <h3>
+                            Desert Safari
+                        </h3>
+
+                        <p>
+                            Experience an exciting desert
+                            adventure with activities.
+                        </p>
+
+                        <div class="activity-info">
+
+                            <span>
+                                🧗 Adventure
+                            </span>
+
+                            <span>
+                                ⏱ 5 hours
+                            </span>
+
+                            <span>
+                                💰 $$$
+                            </span>
+
+                        </div>
+
+                        <button
+                            onclick="addActivity('Desert Safari')"
+                        >
+                            + Add Activity
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Activity 4 -->
+
+                <div
+                    class="activity-card"
+                    data-name="city shopping"
+                    data-type="Shopping"
+                    data-cost="$"
+                    data-duration="short"
+                >
+
+                    <div class="activity-image">
+                        🛍️
+                    </div>
+
+                    <div class="activity-content">
+
+                        <h3>
+                            City Shopping
+                        </h3>
+
+                        <p>
+                            Visit popular shopping areas
+                            and discover local products.
+                        </p>
+
+                        <div class="activity-info">
+
+                            <span>
+                                🛍 Shopping
+                            </span>
+
+                            <span>
+                                ⏱ 1 hour
+                            </span>
+
+                            <span>
+                                💰 $
+                            </span>
+
+                        </div>
+
+                        <button
+                            onclick="addActivity('City Shopping')"
+                        >
+                            + Add Activity
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- No Results -->
+
+        <div
+            id="noActivities"
+            class="no-city-results"
+        >
+
+            <h2>
+                No activities found
+            </h2>
+
+            <p>
+                Try changing your search or filters.
+            </p>
+
+        </div>
+
+    </main>
+
+
+
+    <script>
+
+        // ================= FILTER ACTIVITIES =================
+
+        function filterActivities() {
+
+            let search =
+                document
+                    .getElementById("activitySearch")
+                    .value
+                    .toLowerCase()
+                    .trim();
+
+
+            let type =
+                document.getElementById("typeFilter").value;
+
+
+            let cost =
+                document.getElementById("costFilter").value;
+
+
+            let duration =
+                document.getElementById("durationFilter").value;
+
+
+            let cards =
+                document.querySelectorAll(".activity-card");
+
+
+            let found = false;
+
+
+            cards.forEach(function(card) {
+
+                let name =
+                    card
+                        .getAttribute("data-name")
+                        .toLowerCase();
+
+
+                let cardType =
+                    card.getAttribute("data-type");
+
+
+                let cardCost =
+                    card.getAttribute("data-cost");
+
+
+                let cardDuration =
+                    card.getAttribute("data-duration");
+
+
+                let matchesSearch =
+                    name.includes(search);
+
+
+                let matchesType =
+                    type === "all" ||
+                    cardType === type;
+
+
+                let matchesCost =
+                    cost === "all" ||
+                    cardCost === cost;
+
+
+                let matchesDuration =
+                    duration === "all" ||
+                    cardDuration === duration;
+
+
+                if (
+                    matchesSearch &&
+                    matchesType &&
+                    matchesCost &&
+                    matchesDuration
+                ) {
+
+                    card.style.display = "flex";
+
+                    found = true;
+
+                }
+
+                else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+
+            document.getElementById(
+                "noActivities"
+            ).style.display =
+                found ? "none" : "block";
+
+        }
+
+
+
+        // ================= ADD ACTIVITY =================
+
+        function addActivity(activity) {
+
+            let activities =
+                JSON.parse(
+                    localStorage.getItem("selectedActivities")
+                ) || [];
+
+
+            if (
+                !activities.includes(activity)
+            ) {
+
+                activities.push(activity);
+
+                localStorage.setItem(
+                    "selectedActivities",
+                    JSON.stringify(activities)
+                );
+
+                alert(
+                    activity +
+                    " added successfully!"
+                );
+
+            }
+
+            else {
+
+                alert(
+                    activity +
+                    " is already added."
+                );
+
+            }
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

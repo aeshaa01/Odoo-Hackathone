@@ -5,7 +5,8 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>GlobeTrotter - Dashboard</title>
 
@@ -34,7 +35,7 @@
                 My Trips
             </a>
 
-            <a href="#">
+            <a href="city-search.html">
                 Explore
             </a>
 
@@ -146,7 +147,7 @@
                     </p>
 
                     <button
-                        onclick="alert('City exploration will be available soon.')"
+                        onclick="window.location.href='city-search.html'"
                     >
                         Explore
                     </button>
@@ -241,7 +242,7 @@
                     Recommended Destinations
                 </h2>
 
-                <a href="#">
+                <a href="city-search.html">
                     Explore All
                 </a>
 
@@ -447,12 +448,18 @@
     <script>
 
         let loggedInUser =
-            JSON.parse(localStorage.getItem("loggedInUser"));
+            JSON.parse(
+                localStorage.getItem("loggedInUser")
+            );
+
 
         if (loggedInUser) {
 
-            document.getElementById("welcomeUser").innerText =
-                "Welcome back, " + loggedInUser.name + "!";
+            document.getElementById("welcomeUser")
+                .innerText =
+                "Welcome back, " +
+                loggedInUser.name +
+                "!";
 
         }
 

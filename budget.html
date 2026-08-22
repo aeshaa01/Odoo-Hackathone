@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GlobeTrotter - Trip Budget</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            GlobeTrotter
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                Home
+            </a>
+
+            <a href="my-trips.html">
+                My Trips
+            </a>
+
+            <a href="city-search.html">
+                Explore
+            </a>
+
+            <a href="#">
+                Profile
+            </a>
+
+            <a href="index.html">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- Budget Page -->
+
+    <main class="budget-page">
+
+
+        <!-- Header -->
+
+        <section class="budget-header">
+
+            <p class="small-text">
+                TRIP FINANCES
+            </p>
+
+            <h1>
+                Trip Budget
+            </h1>
+
+            <p>
+                Track your estimated travel expenses
+                and stay within your budget.
+            </p>
+
+        </section>
+
+
+
+        <!-- Budget Input -->
+
+        <section class="budget-input-section">
+
+            <h2>
+                Set Your Budget
+            </h2>
+
+
+            <div class="budget-input-row">
+
+                <div class="form-group">
+
+                    <label>
+                        Total Budget (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="totalBudget"
+                        placeholder="Enter your budget"
+                        min="0"
+                    >
+
+                </div>
+
+
+                <button
+                    type="button"
+                    onclick="calculateBudget()"
+                >
+                    Calculate Budget
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Total -->
+
+        <section class="budget-summary">
+
+            <div class="budget-summary-card">
+
+                <span>
+                    💰
+                </span>
+
+                <p>
+                    Total Budget
+                </p>
+
+                <h2 id="budgetAmount">
+                    ₹0
+                </h2>
+
+            </div>
+
+
+            <div class="budget-summary-card">
+
+                <span>
+                    💳
+                </span>
+
+                <p>
+                    Estimated Cost
+                </p>
+
+                <h2 id="estimatedCost">
+                    ₹0
+                </h2>
+
+            </div>
+
+
+            <div class="budget-summary-card">
+
+                <span>
+                    📊
+                </span>
+
+                <p>
+                    Remaining
+                </p>
+
+                <h2 id="remainingCost">
+                    ₹0
+                </h2>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Cost Breakdown -->
+
+        <section class="cost-breakdown">
+
+            <h2>
+                Cost Breakdown
+            </h2>
+
+
+            <!-- Transport -->
+
+            <div class="cost-row">
+
+                <div>
+
+                    <span class="cost-icon">
+                        🚕
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Transport
+                        </h3>
+
+                        <p>
+                            Flights, trains and local transport
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <input
+                    type="number"
+                    id="transportCost"
+                    value="0"
+                    min="0"
+                    oninput="calculateBudget()"
+                >
+
+            </div>
+
+
+
+            <!-- Stay -->
+
+            <div class="cost-row">
+
+                <div>
+
+                    <span class="cost-icon">
+                        🏨
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Accommodation
+                        </h3>
+
+                        <p>
+                            Hotels and places to stay
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <input
+                    type="number"
+                    id="stayCost"
+                    value="0"
+                    min="0"
+                    oninput="calculateBudget()"
+                >
+
+            </div>
+
+
+
+            <!-- Activities -->
+
+            <div class="cost-row">
+
+                <div>
+
+                    <span class="cost-icon">
+                        🎟️
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Activities
+                        </h3>
+
+                        <p>
+                            Tours, attractions and experiences
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <input
+                    type="number"
+                    id="activityCost"
+                    value="0"
+                    min="0"
+                    oninput="calculateBudget()"
+                >
+
+            </div>
+
+
+
+            <!-- Meals -->
+
+            <div class="cost-row">
+
+                <div>
+
+                    <span class="cost-icon">
+                        🍴
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Meals
+                        </h3>
+
+                        <p>
+                            Food and dining expenses
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <input
+                    type="number"
+                    id="mealCost"
+                    value="0"
+                    min="0"
+                    oninput="calculateBudget()"
+                >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Average -->
+
+        <section class="average-cost-card">
+
+            <div>
+
+                <h2>
+                    Average Cost Per Day
+                </h2>
+
+                <p>
+                    Based on your estimated trip expenses.
+                </p>
+
+            </div>
+
+
+            <h1 id="averageCost">
+                ₹0
+            </h1>
+
+        </section>
+
+
+
+        <!-- Alert -->
+
+        <div
+            id="budgetAlert"
+            class="budget-alert"
+        >
+
+        </div>
+
+
+
+        <!-- Save -->
+
+        <div class="budget-buttons">
+
+            <button
+                type="button"
+                onclick="saveBudget()"
+            >
+                Save Budget
+            </button>
+
+
+            <button
+                type="button"
+                onclick="window.location.href='dashboard.html'"
+            >
+                Back to Dashboard
+            </button>
+
+        </div>
+
+    </main>
+
+
+
+    <script>
+
+        // ================= CALCULATE BUDGET =================
+
+        function calculateBudget() {
+
+            let budget =
+                Number(
+                    document.getElementById(
+                        "totalBudget"
+                    ).value
+                ) || 0;
+
+
+            let transport =
+                Number(
+                    document.getElementById(
+                        "transportCost"
+                    ).value
+                ) || 0;
+
+
+            let stay =
+                Number(
+                    document.getElementById(
+                        "stayCost"
+                    ).value
+                ) || 0;
+
+
+            let activities =
+                Number(
+                    document.getElementById(
+                        "activityCost"
+                    ).value
+                ) || 0;
+
+
+            let meals =
+                Number(
+                    document.getElementById(
+                        "mealCost"
+                    ).value
+                ) || 0;
+
+
+            let total =
+                transport +
+                stay +
+                activities +
+                meals;
+
+
+            let remaining =
+                budget - total;
+
+
+            document.getElementById(
+                "budgetAmount"
+            ).innerText =
+                "₹" + budget.toLocaleString();
+
+
+            document.getElementById(
+                "estimatedCost"
+            ).innerText =
+                "₹" + total.toLocaleString();
+
+
+            document.getElementById(
+                "remainingCost"
+            ).innerText =
+                "₹" + remaining.toLocaleString();
+
+
+
+            // Average cost
+
+            let average =
+                total / 5;
+
+
+            document.getElementById(
+                "averageCost"
+            ).innerText =
+                "₹" + Math.round(
+                    average
+                ).toLocaleString();
+
+
+
+            // Budget alert
+
+            let alertBox =
+                document.getElementById(
+                    "budgetAlert"
+                );
+
+
+            if (budget > 0 && total > budget) {
+
+                alertBox.innerText =
+                    "⚠️ Your estimated cost is over your budget.";
+
+            }
+
+            else if (budget > 0) {
+
+                alertBox.innerText =
+                    "✅ Your estimated cost is within your budget.";
+
+            }
+
+            else {
+
+                alertBox.innerText = "";
+
+            }
+
+        }
+
+
+
+        // ================= SAVE BUDGET =================
+
+        function saveBudget() {
+
+            let budgetData = {
+
+                budget:
+                    Number(
+                        document.getElementById(
+                            "totalBudget"
+                        ).value
+                    ) || 0,
+
+                transport:
+                    Number(
+                        document.getElementById(
+                            "transportCost"
+                        ).value
+                    ) || 0,
+
+                stay:
+                    Number(
+                        document.getElementById(
+                            "stayCost"
+                        ).value
+                    ) || 0,
+
+                activities:
+                    Number(
+                        document.getElementById(
+                            "activityCost"
+                        ).value
+                    ) || 0,
+
+                meals:
+                    Number(
+                        document.getElementById(
+                            "mealCost"
+                        ).value
+                    ) || 0
+
+            };
+
+
+            localStorage.setItem(
+                "tripBudget",
+                JSON.stringify(budgetData)
+            );
+
+
+            alert(
+                "Budget saved successfully!"
+            );
+
+        }
+
+
+
+        // ================= LOAD SAVED BUDGET =================
+
+        function loadBudget() {
+
+            let savedBudget =
+                JSON.parse(
+                    localStorage.getItem(
+                        "tripBudget"
+                    )
+                );
+
+
+            if (!savedBudget) {
+                return;
+            }
+
+
+            document.getElementById(
+                "totalBudget"
+            ).value =
+                savedBudget.budget;
+
+
+            document.getElementById(
+                "transportCost"
+            ).value =
+                savedBudget.transport;
+
+
+            document.getElementById(
+                "stayCost"
+            ).value =
+                savedBudget.stay;
+
+
+            document.getElementById(
+                "activityCost"
+            ).value =
+                savedBudget.activities;
+
+
+            document.getElementById(
+                "mealCost"
+            ).value =
+                savedBudget.meals;
+
+
+            calculateBudget();
+
+        }
+
+
+        loadBudget();
+
+    </script>
+
+
+</body>
+
+</html>

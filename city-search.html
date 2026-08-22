@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GlobeTrotter - Explore Cities</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        GlobeTrotter
+    </div>
+
+    <nav>
+        <a href="dashboard.html">Home</a>
+        <a href="my-trips.html">My Trips</a>
+        <a href="city-search.html">Explore</a>
+        <a href="#">Profile</a>
+        <a href="index.html">Logout</a>
+    </nav>
+
+</header>
+
+
+<main class="city-search-page">
+
+    <div class="city-search-header">
+
+        <p class="small-text">
+            EXPLORE THE WORLD
+        </p>
+
+        <h1>
+            Discover Cities
+        </h1>
+
+        <p>
+            Search for a city and discover amazing
+            places, activities and travel information.
+        </p>
+
+        <div class="city-search-box">
+
+            <input
+                type="text"
+                id="citySearch"
+                placeholder="Search for a city..."
+                onkeyup="searchCities()"
+            >
+
+            <button onclick="searchCities()">
+                Search
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <section>
+
+        <h2>
+            Popular Destinations
+        </h2>
+
+        <div id="cityContainer" class="city-container">
+
+
+            <div class="city-result-card" data-city="paris">
+
+                <div class="city-image paris">
+                    🇫🇷
+                </div>
+
+                <div class="city-result-content">
+
+                    <h3>Paris</h3>
+
+                    <p>France</p>
+
+                    <p>
+                        Explore iconic landmarks, museums,
+                        food and beautiful streets.
+                    </p>
+
+                    <div class="city-info">
+                        <span>⭐ 4.9</span>
+                        <span>💰 $$$</span>
+                    </div>
+
+                    <button onclick="viewCity('Paris')">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="city-result-card" data-city="tokyo">
+
+                <div class="city-image tokyo">
+                    🇯🇵
+                </div>
+
+                <div class="city-result-content">
+
+                    <h3>Tokyo</h3>
+
+                    <p>Japan</p>
+
+                    <p>
+                        Experience modern culture,
+                        traditional temples and food.
+                    </p>
+
+                    <div class="city-info">
+                        <span>⭐ 4.8</span>
+                        <span>💰 $$$</span>
+                    </div>
+
+                    <button onclick="viewCity('Tokyo')">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="city-result-card" data-city="dubai">
+
+                <div class="city-image dubai">
+                    🇦🇪
+                </div>
+
+                <div class="city-result-content">
+
+                    <h3>Dubai</h3>
+
+                    <p>United Arab Emirates</p>
+
+                    <p>
+                        Discover luxury shopping,
+                        architecture and desert adventures.
+                    </p>
+
+                    <div class="city-info">
+                        <span>⭐ 4.7</span>
+                        <span>💰 $$$</span>
+                    </div>
+
+                    <button onclick="viewCity('Dubai')">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="city-result-card" data-city="london">
+
+                <div class="city-image london">
+                    🇬🇧
+                </div>
+
+                <div class="city-result-content">
+
+                    <h3>London</h3>
+
+                    <p>United Kingdom</p>
+
+                    <p>
+                        Visit historic landmarks, museums,
+                        parks and famous attractions.
+                    </p>
+
+                    <div class="city-info">
+                        <span>⭐ 4.8</span>
+                        <span>💰 $$$</span>
+                    </div>
+
+                    <button onclick="viewCity('London')">
+                        View Details
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <div id="noCityResults" class="no-city-results">
+
+        <h2>No cities found</h2>
+
+        <p>Try searching for another city.</p>
+
+    </div>
+
+</main>
+
+
+<script>
+
+function searchCities() {
+
+    let searchText =
+        document.getElementById("citySearch").value
+        .toLowerCase()
+        .trim();
+
+    let cities =
+        document.querySelectorAll(".city-result-card");
+
+    let found = false;
+
+    cities.forEach(function(city) {
+
+        let cityName =
+            city.getAttribute("data-city");
+
+        if (
+            cityName.includes(searchText) ||
+            searchText === ""
+        ) {
+
+            city.style.display = "flex";
+            found = true;
+
+        } else {
+
+            city.style.display = "none";
+
+        }
+
+    });
+
+    document.getElementById("noCityResults").style.display =
+        found ? "none" : "block";
+
+}
+
+
+function viewCity(city) {
+
+    localStorage.setItem(
+        "selectedCity",
+        city
+    );
+
+    window.location.href =
+        "city-details.html";
+
+}
+
+</script>
+
+</body>
+</html>

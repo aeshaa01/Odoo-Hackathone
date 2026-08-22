@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GlobeTrotter - Trip Calendar</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            GlobeTrotter
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                Home
+            </a>
+
+            <a href="my-trips.html">
+                My Trips
+            </a>
+
+            <a href="city-search.html">
+                Explore
+            </a>
+
+            <a href="#">
+                Profile
+            </a>
+
+            <a href="index.html">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ================= CALENDAR PAGE ================= -->
+
+    <main class="itinerary-view-page">
+
+
+        <div class="view-header">
+
+            <div>
+
+                <p class="small-text">
+                    TRIP TIMELINE
+                </p>
+
+                <h1>
+                    Trip Calendar
+                </h1>
+
+                <p>
+                    View your journey day by day.
+                </p>
+
+            </div>
+
+
+            <div class="view-buttons">
+
+                <button
+                    onclick="window.location.href='itinerary.html'"
+                >
+                    Edit Itinerary
+                </button>
+
+                <button
+                    onclick="window.location.href='dashboard.html'"
+                >
+                    Dashboard
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= TIMELINE ================= -->
+
+        <section class="calendar-box">
+
+            <div id="calendarContainer">
+
+            </div>
+
+
+            <div
+                id="noCalendar"
+                style="display:none; text-align:center; padding:30px;"
+            >
+
+                <h2>
+                    No itinerary found
+                </h2>
+
+                <p>
+                    Create and save an itinerary first.
+                </p>
+
+
+                <button
+                    onclick="window.location.href='itinerary.html'"
+                >
+                    Create Itinerary
+                </button>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+
+        // ==========================================
+        // LOAD ITINERARY
+        // ==========================================
+
+        function loadCalendar() {
+
+
+            let stops =
+                JSON.parse(
+                    localStorage.getItem(
+                        "itineraryStops"
+                    )
+                ) || [];
+
+
+            let container =
+                document.getElementById(
+                    "calendarContainer"
+                );
+
+
+            let noCalendar =
+                document.getElementById(
+                    "noCalendar"
+                );
+
+
+            container.innerHTML = "";
+
+
+            // No itinerary
+
+            if (stops.length === 0) {
+
+                noCalendar.style.display =
+                    "block";
+
+                return;
+
+            }
+
+
+            noCalendar.style.display =
+                "none";
+
+
+
+            // Create timeline
+
+            stops.forEach(function(stop, index) {
+
+
+                let item =
+                    document.createElement("div");
+
+
+                item.className =
+                    "calendar-item";
+
+
+                let activities =
+                    stop.activities || [];
+
+
+                let activityText =
+                    activities.length > 0
+                        ? activities.join(", ")
+                        : "No activities added.";
+
+
+                item.innerHTML = `
+
+                    <div>
+
+                        <strong>
+                            Stop ${index + 1}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <h2>
+                            ${stop.city}
+                        </h2>
+
+
+                        <p>
+                            📅
+                            ${stop.startDate || "Date not selected"}
+                            →
+                            ${stop.endDate || "Date not selected"}
+                        </p>
+
+
+                        <p>
+                            🎯
+                            ${activityText}
+                        </p>
+
+                    </div>
+
+                `;
+
+
+                container.appendChild(item);
+
+            });
+
+        }
+
+
+
+        // ==========================================
+        // START
+        // ==========================================
+
+        loadCalendar();
+
+
+    </script>
+
+
+</body>
+
+</html>
