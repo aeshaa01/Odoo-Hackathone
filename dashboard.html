@@ -39,11 +39,12 @@
                 Explore
             </a>
 
-            <a href="#">
+            <a href="profile.html">
                 Profile
             </a>
 
-            <a href="index.html">
+            <a href="index.html"
+               onclick="logout()">
                 Logout
             </a>
 
@@ -430,7 +431,7 @@
 
 
                 <button
-                    onclick="alert('Budget section will be available soon.')"
+                    onclick="window.location.href='budget.html'"
                 >
                     View Budget
                 </button>
@@ -460,6 +461,17 @@
                 "Welcome back, " +
                 loggedInUser.name +
                 "!";
+
+        }
+
+
+        // Logout
+
+        function logout() {
+
+            localStorage.removeItem(
+                "loggedInUser"
+            );
 
         }
 

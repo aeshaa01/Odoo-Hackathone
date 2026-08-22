@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GlobeTrotter - Shared Itinerary</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            GlobeTrotter
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                Home
+            </a>
+
+            <a href="my-trips.html">
+                My Trips
+            </a>
+
+            <a href="city-search.html">
+                Explore
+            </a>
+
+            <a href="#">
+                Profile
+            </a>
+
+            <a href="index.html">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ================= SHARED ITINERARY ================= -->
+
+    <main class="itinerary-view-page">
+
+
+        <div class="view-header">
+
+            <div>
+
+                <p class="small-text">
+                    SHARED TRIP
+                </p>
+
+                <h1>
+                    My Shared Itinerary
+                </h1>
+
+                <p>
+                    Share your travel plan with friends
+                    and family.
+                </p>
+
+            </div>
+
+
+            <div class="view-buttons">
+
+                <button
+                    onclick="shareItinerary()"
+                >
+                    🔗 Share
+                </button>
+
+                <button
+                    onclick="window.location.href='dashboard.html'"
+                >
+                    Dashboard
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= SHARE LINK ================= -->
+
+        <section
+            class="calendar-box"
+            id="shareSection"
+        >
+
+            <h2>
+                Public Itinerary Link
+            </h2>
+
+            <p>
+                Anyone with this link can view your
+                itinerary.
+            </p>
+
+
+            <div class="activity-search-box">
+
+                <input
+                    type="text"
+                    id="shareLink"
+                    readonly
+                >
+
+                <button
+                    onclick="copyLink()"
+                >
+                    Copy
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ITINERARY ================= -->
+
+        <section class="calendar-box">
+
+            <h2>
+                Trip Itinerary
+            </h2>
+
+
+            <div id="sharedContainer">
+
+            </div>
+
+
+            <div
+                id="noSharedTrip"
+                style="display:none; text-align:center; padding:30px;"
+            >
+
+                <h2>
+                    No itinerary available
+                </h2>
+
+                <p>
+                    Create and save an itinerary first.
+                </p>
+
+
+                <button
+                    onclick="window.location.href='itinerary.html'"
+                >
+                    Create Itinerary
+                </button>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <script>
+
+
+        // ==========================================
+        // LOAD ITINERARY
+        // ==========================================
+
+        function loadSharedItinerary() {
+
+
+            let stops =
+                JSON.parse(
+                    localStorage.getItem(
+                        "itineraryStops"
+                    )
+                ) || [];
+
+
+            let container =
+                document.getElementById(
+                    "sharedContainer"
+                );
+
+
+            let noTrip =
+                document.getElementById(
+                    "noSharedTrip"
+                );
+
+
+            container.innerHTML = "";
+
+
+            if (stops.length === 0) {
+
+                noTrip.style.display =
+                    "block";
+
+                return;
+
+            }
+
+
+            noTrip.style.display =
+                "none";
+
+
+            stops.forEach(function(stop, index) {
+
+
+                let section =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                section.className =
+                    "city-section";
+
+
+                let activities =
+                    stop.activities || [];
+
+
+                let activityText =
+                    activities.length > 0
+                        ? activities.join(", ")
+                        : "No activities added.";
+
+
+                section.innerHTML = `
+
+                    <div class="city-header">
+
+                        <div class="city-number">
+                            ${index + 1}
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                ${stop.city}
+                            </h2>
+
+                            <p>
+                                📅
+                                ${stop.startDate ||
+                                "Date not selected"}
+
+                                →
+
+                                ${stop.endDate ||
+                                "Date not selected"}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity-block">
+
+                        <div class="activity-time">
+                            🎯
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Activities
+                            </h3>
+
+                            <p>
+                                ${activityText}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+
+                container.appendChild(
+                    section
+                );
+
+            });
+
+
+        }
+
+
+
+        // ==========================================
+        // CREATE SHARE LINK
+        // ==========================================
+
+        function shareItinerary() {
+
+
+            let stops =
+                JSON.parse(
+                    localStorage.getItem(
+                        "itineraryStops"
+                    )
+                ) || [];
+
+
+            if (stops.length === 0) {
+
+                alert(
+                    "Please save an itinerary first."
+                );
+
+                return;
+
+            }
+
+
+            let shareId =
+                "GT-" +
+                Date.now();
+
+
+            localStorage.setItem(
+                "shareId",
+                shareId
+            );
+
+
+            let link =
+                window.location.origin +
+                window.location.pathname +
+                "?trip=" +
+                shareId;
+
+
+            document.getElementById(
+                "shareLink"
+            ).value = link;
+
+
+            alert(
+                "Share link created successfully!"
+            );
+
+        }
+
+
+
+        // ==========================================
+        // COPY LINK
+        // ==========================================
+
+        function copyLink() {
+
+
+            let input =
+                document.getElementById(
+                    "shareLink"
+                );
+
+
+            if (input.value === "") {
+
+                alert(
+                    "Click Share first."
+                );
+
+                return;
+
+            }
+
+
+            navigator.clipboard.writeText(
+                input.value
+            );
+
+
+            alert(
+                "Share link copied!"
+            );
+
+        }
+
+
+
+        // ==========================================
+        // START
+        // ==========================================
+
+        loadSharedItinerary();
+
+
+    </script>
+
+
+</body>
+
+</html>
