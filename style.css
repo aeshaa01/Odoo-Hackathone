@@ -933,3 +933,232 @@ button:hover {
     }
 
 }
+
+/* ================= ITINERARY BUILDER ================= */
+
+.itinerary-page {
+    width: 86%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 50px 0;
+}
+
+.itinerary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.itinerary-header h1 {
+    color: #0B3954;
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.itinerary-header p {
+    color: #6B7280;
+}
+
+
+/* ================= STOP CARD ================= */
+
+.stop-card {
+    background-color: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+
+    display: flex;
+    gap: 20px;
+}
+
+.stop-number {
+    width: 40px;
+    height: 40px;
+
+    background-color: #0B3954;
+    color: white;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.stop-content {
+    flex: 1;
+}
+
+.stop-content h2 {
+    color: #0B3954;
+    margin-bottom: 20px;
+}
+
+
+/* ================= SELECT ================= */
+
+.form-group select {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #D9E2E8;
+    border-radius: 6px;
+
+    background-color: white;
+
+    color: #172B4D;
+
+    font-size: 15px;
+}
+
+.form-group select:focus {
+    outline: none;
+    border-color: #087E8B;
+}
+
+
+/* ================= ACTIVITIES ================= */
+
+.activity-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.activity-option {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    border: 1px solid #D9E2E8;
+
+    border-radius: 6px;
+
+    background-color: #F8FAFB;
+
+    color: #172B4D;
+
+    cursor: pointer;
+
+    font-weight: normal;
+}
+
+.activity-option input {
+    width: auto;
+    padding: 0;
+
+    pointer-events: auto;
+}
+
+
+/* ================= STOP ACTIONS ================= */
+
+.stop-actions {
+    display: flex;
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.stop-actions button {
+    width: auto;
+
+    margin-top: 0;
+
+    padding: 10px 15px;
+
+    background-color: white;
+
+    color: #0B3954;
+
+    border: 1px solid #D9E2E8;
+}
+
+.stop-actions button:hover {
+    background-color: #F3F4F6;
+}
+
+.stop-actions .delete-button {
+    color: #D14343;
+
+    border-color: #D14343;
+}
+
+
+/* ================= BOTTOM BUTTONS ================= */
+
+.itinerary-buttons {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 30px;
+}
+
+.itinerary-buttons button {
+    width: auto;
+
+    min-width: 150px;
+
+    margin-top: 0;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 700px) {
+
+    .itinerary-page {
+        width: 92%;
+        padding: 30px 0;
+    }
+
+    .itinerary-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
+    .itinerary-header button {
+        width: 100%;
+    }
+
+    .stop-card {
+        padding: 20px;
+
+        flex-direction: column;
+    }
+
+    .date-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .stop-actions {
+        flex-wrap: wrap;
+    }
+
+    .itinerary-buttons {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .itinerary-buttons button {
+        width: 100%;
+    }
+
+}

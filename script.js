@@ -521,15 +521,368 @@ function viewTrip(id) {
         id
     );
 
-    alert("Trip selected. Itinerary Builder will be connected next.");
+    window.location.href = "itinerary.html";
 
 }
-
 
 // ================= RUN ON MY TRIPS PAGE =================
 
 if (document.getElementById("tripsContainer")) {
 
     loadTrips();
+
+}
+
+// ================= ADD STOP =================
+
+function addStop() {
+
+    let container =
+        document.getElementById("stopsContainer");
+
+    let stopCount =
+        container.querySelectorAll(".stop-card").length + 1;
+
+
+    let stop = document.createElement("div");
+
+    stop.className = "stop-card";
+
+
+    stop.innerHTML = `
+
+        <div class="stop-number">
+            ${stopCount}
+        </div>
+
+
+        <div class="stop-content">
+
+            <h2>
+                Stop ${stopCount}
+            </h2>
+
+
+            <div class="form-group">
+
+                <label>
+                    City
+                </label>
+
+                <select>
+
+                    <option value="">
+                        Select a city
+                    </option>
+
+                    <option value="Paris">
+                        Paris, France
+                    </option>
+
+                    <option value="London">
+                        London, United Kingdom
+                    </option>
+
+                    <option value="Tokyo">
+                        Tokyo, Japan
+                    </option>
+
+                    <option value="Dubai">
+                        Dubai, UAE
+                    </option>
+
+                    <option value="New York">
+                        New York, USA
+                    </option>
+
+                    <option value="Singapore">
+                        Singapore
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="date-row">
+
+                <div class="form-group">
+
+                    <label>
+                        Start Date
+                    </label>
+
+                    <input type="date">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        End Date
+                    </label>
+
+                    <input type="date">
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Activities
+                </label>
+
+                <div class="activity-list">
+
+                    <label class="activity-option">
+
+                        <input
+                            type="checkbox"
+                            value="Sightseeing"
+                        >
+
+                        Sightseeing
+
+                    </label>
+
+
+                    <label class="activity-option">
+
+                        <input
+                            type="checkbox"
+                            value="Food Tour"
+                        >
+
+                        Food Tour
+
+                    </label>
+
+
+                    <label class="activity-option">
+
+                        <input
+                            type="checkbox"
+                            value="Adventure"
+                        >
+
+                        Adventure
+
+                    </label>
+
+
+                    <label class="activity-option">
+
+                        <input
+                            type="checkbox"
+                            value="Shopping"
+                        >
+
+                        Shopping
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="stop-actions">
+
+                <button
+                    type="button"
+                    onclick="moveUp(this)"
+                >
+                    ↑ Move Up
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="moveDown(this)"
+                >
+                    ↓ Move Down
+                </button>
+
+
+                <button
+                    type="button"
+                    class="delete-button"
+                    onclick="removeStop(this)"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    container.appendChild(stop);
+
+}
+// ================= DELETE STOP =================
+
+function removeStop(button) {
+
+    let stop = button.closest(".stop-card");
+
+    stop.remove();
+
+    updateStopNumbers();
+
+}
+
+
+// ================= MOVE UP =================
+
+function moveUp(button) {
+
+    let currentStop =
+        button.closest(".stop-card");
+
+    let previousStop =
+        currentStop.previousElementSibling;
+
+
+    if (previousStop) {
+
+        currentStop.parentNode.insertBefore(
+            currentStop,
+            previousStop
+        );
+
+        updateStopNumbers();
+
+    }
+
+}
+
+
+// ================= MOVE DOWN =================
+
+function moveDown(button) {
+
+    let currentStop =
+        button.closest(".stop-card");
+
+    let nextStop =
+        currentStop.nextElementSibling;
+
+
+    if (nextStop) {
+
+        currentStop.parentNode.insertBefore(
+            nextStop,
+            currentStop
+        );
+
+        updateStopNumbers();
+
+    }
+
+}
+
+
+// ================= UPDATE STOP NUMBERS =================
+
+function updateStopNumbers() {
+
+    let stops =
+        document.querySelectorAll(".stop-card");
+
+
+    stops.forEach(function(stop, index) {
+
+        stop.querySelector(".stop-number").innerText =
+            index + 1;
+
+        stop.querySelector("h2").innerText =
+            "Stop " + (index + 1);
+
+    });
+
+}
+
+// ================= SAVE ITINERARY =================
+
+function saveItinerary() {
+
+    let stops = [];
+
+    let stopCards =
+        document.querySelectorAll(".stop-card");
+
+
+    stopCards.forEach(function(card) {
+
+        let city =
+            card.querySelector("select").value;
+
+        let dates =
+            card.querySelectorAll('input[type="date"]');
+
+        let startDate =
+            dates[0].value;
+
+        let endDate =
+            dates[1].value;
+
+
+        let checkedActivities =
+            card.querySelectorAll(
+                '.activity-option input[type="checkbox"]:checked'
+            );
+
+        let activities = [];
+
+
+        checkedActivities.forEach(function(input) {
+
+            activities.push(input.value);
+
+        });
+
+
+        if (city !== "") {
+
+            stops.push({
+
+                city: city,
+
+                startDate: startDate,
+
+                endDate: endDate,
+
+                activities: activities
+
+            });
+
+        }
+
+    });
+
+
+    if (stops.length === 0) {
+
+        alert("Please select at least one city.");
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+        "itineraryStops",
+        JSON.stringify(stops)
+    );
+
+
+    alert("Itinerary saved successfully!");
 
 }

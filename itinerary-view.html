@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GlobeTrotter - Itinerary View</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            GlobeTrotter
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                Home
+            </a>
+
+            <a href="my-trips.html">
+                My Trips
+            </a>
+
+            <a href="#">
+                Explore
+            </a>
+
+            <a href="#">
+                Profile
+            </a>
+
+            <a href="index.html">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- Itinerary View -->
+
+    <main class="itinerary-view-page">
+
+
+        <!-- Header -->
+
+        <div class="view-header">
+
+            <div>
+
+                <p class="small-text">
+                    YOUR JOURNEY
+                </p>
+
+                <h1>
+                    My Itinerary
+                </h1>
+
+                <p>
+                    View your trip day by day.
+                </p>
+
+            </div>
+
+
+            <div class="view-buttons">
+
+                <button
+                    type="button"
+                    onclick="showListView()"
+                >
+                    List View
+                </button>
+
+                <button
+                    type="button"
+                    onclick="showCalendarView()"
+                >
+                    Calendar View
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- List View -->
+
+        <div id="listView">
+
+            <div id="itineraryViewContainer">
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Calendar View -->
+
+        <div
+            id="calendarView"
+            class="hidden"
+        >
+
+            <div class="calendar-box">
+
+                <h2>
+                    Calendar View
+                </h2>
+
+                <p>
+                    Your itinerary dates are shown below.
+                </p>
+
+                <div id="calendarContainer">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Back -->
+
+        <div class="view-bottom">
+
+            <button
+                type="button"
+                onclick="window.location.href='itinerary.html'"
+            >
+                ← Back to Itinerary Builder
+            </button>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- Itinerary View JavaScript -->
+
+    <script>
+
+        // ================= LOAD ITINERARY =================
+
+        function loadItineraryView() {
+
+            let stops =
+                JSON.parse(
+                    localStorage.getItem("itineraryStops")
+                ) || [];
+
+
+            let container =
+                document.getElementById(
+                    "itineraryViewContainer"
+                );
+
+
+            if (stops.length === 0) {
+
+                container.innerHTML = `
+
+                    <div class="empty-itinerary">
+
+                        <h2>
+                            No itinerary found
+                        </h2>
+
+                        <p>
+                            Please create and save your
+                            itinerary first.
+                        </p>
+
+                        <button
+                            onclick="window.location.href='itinerary.html'"
+                        >
+                            Build Itinerary
+                        </button>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            container.innerHTML = "";
+
+
+            stops.forEach(function(stop, index) {
+
+                let activityHTML = "";
+
+
+                if (stop.activities.length === 0) {
+
+                    activityHTML = `
+                        <p class="no-activity">
+                            No activities added.
+                        </p>
+                    `;
+
+                }
+
+                else {
+
+                    stop.activities.forEach(
+                        function(activity, activityIndex) {
+
+                            activityHTML += `
+
+                                <div class="activity-block">
+
+                                    <div class="activity-time">
+                                        ${activityIndex + 1}
+                                    </div>
+
+                                    <div>
+
+                                        <h3>
+                                            ${activity}
+                                        </h3>
+
+                                        <p>
+                                            Activity in
+                                            ${stop.city}
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            `;
+
+                        }
+                    );
+
+                }
+
+
+                let stopHTML = `
+
+                    <div class="city-section">
+
+                        <div class="city-header">
+
+                            <div class="city-number">
+                                ${index + 1}
+                            </div>
+
+                            <div>
+
+                                <h2>
+                                    ${stop.city}
+                                </h2>
+
+                                <p>
+                                    ${stop.startDate}
+                                    →
+                                    ${stop.endDate}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="activities">
+
+                            ${activityHTML}
+
+                        </div>
+
+                    </div>
+
+                `;
+
+
+                container.innerHTML += stopHTML;
+
+            });
+
+
+            loadCalendar(stops);
+
+        }
+
+
+
+        // ================= CALENDAR =================
+
+        function loadCalendar(stops) {
+
+            let calendar =
+                document.getElementById(
+                    "calendarContainer"
+                );
+
+
+            calendar.innerHTML = "";
+
+
+            stops.forEach(function(stop) {
+
+                calendar.innerHTML += `
+
+                    <div class="calendar-item">
+
+                        <strong>
+                            ${stop.startDate}
+                        </strong>
+
+                        <span>
+                            ${stop.city}
+                        </span>
+
+                        <small>
+                            ${stop.endDate}
+                        </small>
+
+                    </div>
+
+                `;
+
+            });
+
+        }
+
+
+
+        // ================= LIST VIEW =================
+
+        function showListView() {
+
+            document
+                .getElementById("listView")
+                .classList.remove("hidden");
+
+            document
+                .getElementById("calendarView")
+                .classList.add("hidden");
+
+        }
+
+
+
+        // ================= CALENDAR VIEW =================
+
+        function showCalendarView() {
+
+            document
+                .getElementById("listView")
+                .classList.add("hidden");
+
+            document
+                .getElementById("calendarView")
+                .classList.remove("hidden");
+
+        }
+
+
+
+        // ================= LOAD PAGE =================
+
+        loadItineraryView();
+
+    </script>
+
+
+</body>
+
+</html>
