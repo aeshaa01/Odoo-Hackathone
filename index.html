@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GlobeTrotter - Travel Planning</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Left Side -->
+        <div class="left">
+
+            <h1>GlobeTrotter</h1>
+
+            <h2>Plan your journey.<br>Explore the world.</h2>
+
+            <p>
+                Create personalized multi-city trips,
+                discover amazing destinations and
+                organize your journey in one place.
+            </p>
+
+        </div>
+
+
+        <!-- Right Side -->
+        <div class="right">
+
+            <!-- Login Form -->
+            <div id="loginForm">
+
+                <h2>Welcome !</h2>
+
+                <p class="subtitle">
+                    Login to continue your journey
+                </p>
+
+                <form onsubmit="login(event)">
+
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                    >
+
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                    >
+
+                    <div class="forgot">
+                        <a href="#" onclick="showForgot()">
+                            Forgot Password?
+                        </a>
+                    </div>
+
+                    <button type="submit">
+                        Login
+                    </button>
+
+                </form>
+
+                <p class="switch">
+                    Don't have an account?
+                    <a href="#" onclick="showSignup()">
+                        Sign Up
+                    </a>
+                </p>
+
+            </div>
+
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="hidden">
+
+                <h2>Create Account</h2>
+
+                <p class="subtitle">
+                    Start planning your next adventure
+                </p>
+
+                <form onsubmit="signup(event)">
+
+                    <label>Name</label>
+                    <input
+                        type="text"
+                        id="signupName"
+                        placeholder="Enter your name"
+                    >
+
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="Enter your email"
+                    >
+
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        placeholder="Enter password"
+                    >
+
+                    <button type="submit">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <p class="switch">
+                    Already have an account?
+                    <a href="#" onclick="showLogin()">
+                        Login
+                    </a>
+                </p>
+
+            </div>
+
+
+            <!-- Forgot Password -->
+            <div id="forgotForm" class="hidden">
+
+                <h2>Forgot Password?</h2>
+
+                <p class="subtitle">
+                    Enter your email to reset your password
+                </p>
+
+                <form onsubmit="forgotPassword(event)">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        id="forgotEmail"
+                        placeholder="Enter your email"
+                    >
+
+                    <button type="submit">
+                        Reset Password
+                    </button>
+
+                </form>
+
+                <p class="switch">
+                    Remember your password?
+                    <a href="#" onclick="showLogin()">
+                        Login
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

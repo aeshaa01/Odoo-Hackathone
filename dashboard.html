@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GlobeTrotter - Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            GlobeTrotter
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Home</a>
+            <a href="#">My Trips</a>
+            <a href="#">Explore</a>
+            <a href="#">Profile</a>
+            <a href="index.html" onclick="logout()">Logout</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Main Dashboard -->
+
+    <main class="dashboard">
+
+        <!-- Welcome -->
+
+        <section class="welcome-section">
+
+            <div>
+
+                <p class="small-text">WELCOME BACK 👋</p>
+
+                <h1 id="welcomeUser">
+                    Plan your next adventure.
+                </h1>
+
+                <p>
+                    Discover destinations, create multi-city
+                    itineraries and manage your travel plans.
+                </p>
+
+            </div>
+
+            <button onclick="planNewTrip()">
+                + Plan New Trip
+            </button>
+
+        </section>
+
+
+        <!-- Quick Actions -->
+
+        <section>
+
+            <h2>Quick Actions</h2>
+
+            <div class="card-container">
+
+                <div class="dashboard-card">
+
+                    <div class="icon">
+                        ✈️
+                    </div>
+
+                    <h3>Plan a Trip</h3>
+
+                    <p>
+                        Create a personalized multi-city
+                        travel plan.
+                    </p>
+
+                    <button onclick="planNewTrip()">
+                        Plan Trip
+                    </button>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <div class="icon">
+                        🌎
+                    </div>
+
+                    <h3>Explore Cities</h3>
+
+                    <p>
+                        Discover cities and destinations
+                        around the world.
+                    </p>
+
+                    <button onclick="exploreCities()">
+                        Explore
+                    </button>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <div class="icon">
+                        📅
+                    </div>
+
+                    <h3>My Trips</h3>
+
+                    <p>
+                        View and manage your existing
+                        travel plans.
+                    </p>
+
+                    <button onclick="viewTrips()">
+                        View Trips
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent Trips -->
+
+        <section>
+
+            <div class="section-heading">
+
+                <h2>Recent Trips</h2>
+
+                <a href="#">View All</a>
+
+            </div>
+
+
+            <div class="recent-trip">
+
+                <div>
+
+                    <h3>No trips yet</h3>
+
+                    <p>
+                        You haven't created any trips.
+                        Start planning your first adventure!
+                    </p>
+
+                </div>
+
+                <button onclick="planNewTrip()">
+                    Create Trip
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recommended Destinations -->
+
+        <section>
+
+            <div class="section-heading">
+
+                <h2>Recommended Destinations</h2>
+
+                <a href="#">Explore All</a>
+
+            </div>
+
+
+            <div class="destination-container">
+
+
+                <div class="destination-card">
+
+                    <div class="destination-image paris">
+                        🇫🇷
+                    </div>
+
+                    <div class="destination-content">
+
+                        <h3>Paris</h3>
+
+                        <p>France</p>
+
+                        <div class="destination-info">
+
+                            <span>⭐ 4.9</span>
+                            <span>💰 $$$</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="destination-card">
+
+                    <div class="destination-image tokyo">
+                        🇯🇵
+                    </div>
+
+                    <div class="destination-content">
+
+                        <h3>Tokyo</h3>
+
+                        <p>Japan</p>
+
+                        <div class="destination-info">
+
+                            <span>⭐ 4.8</span>
+                            <span>💰 $$$</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="destination-card">
+
+                    <div class="destination-image dubai">
+                        🇦🇪
+                    </div>
+
+                    <div class="destination-content">
+
+                        <h3>Dubai</h3>
+
+                        <p>United Arab Emirates</p>
+
+                        <div class="destination-info">
+
+                            <span>⭐ 4.7</span>
+                            <span>💰 $$$</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="destination-card">
+
+                    <div class="destination-image london">
+                        🇬🇧
+                    </div>
+
+                    <div class="destination-content">
+
+                        <h3>London</h3>
+
+                        <p>United Kingdom</p>
+
+                        <div class="destination-info">
+
+                            <span>⭐ 4.8</span>
+                            <span>💰 $$$</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Budget Highlight -->
+
+        <section>
+
+            <h2>Budget Highlights</h2>
+
+            <div class="budget-card">
+
+                <div>
+
+                    <div class="icon">
+                        💰
+                    </div>
+
+                    <h3>Stay within your travel budget</h3>
+
+                    <p>
+                        Track transportation, accommodation,
+                        activities and meals for every trip.
+                    </p>
+
+                </div>
+
+                <button onclick="viewBudget()">
+                    View Budget
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
